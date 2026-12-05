@@ -1,4 +1,5 @@
 name: Deploy static website to GitHub Pages
+# Fresh deployment run to avoid duplicate artifacts from retry attempts.
 on:
   push:
     branches: ["main"]
