@@ -72,7 +72,7 @@ html[dir=rtl] .contact-form input,html[dir=rtl] .contact-form textarea{font-fami
 /* Final polish: accessible navigation, progress, footer and mobile */
 .skip-link{position:absolute;left:14px;top:-60px;z-index:100;background:var(--accent);color:#07131b;padding:9px 14px;font-size:12px;font-weight:800}
 .skip-link:focus{top:10px}
-.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#ffffff0b;z-index:2}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:#ffffff0b;z-index:30}
 .scroll-progress span{display:block;width:0;height:100%;background:var(--accent);transition:width .08s linear}
 .links a[aria-current="location"]{color:var(--accent2);position:relative}
 .links a[aria-current="location"]:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--accent)}
@@ -149,7 +149,7 @@ window.addEventListener("scroll",updateProgress,{passive:true});window.addEventL
 const navLinks=[...document.querySelectorAll(".links a[href^='#']")];
 const observed=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
 if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>{if(a.getAttribute("href")==="#"+entry.target.id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}})},{rootMargin:"-25% 0px -65% 0px",threshold:0});observed.forEach(s=>observer.observe(s))}
-document.getElementById("contactForm").addEventListener("submit",function(e){e.preventDefault();const d=new FormData(this);const subject=encodeURIComponent(d.get("subject")+" — Website enquiry");const body=encodeURIComponent("Name: "+d.get("name")+"\\nEmail: "+d.get("email")+"\\n\\n"+d.get("message"));window.location.href="mailto:amgad.katilou@gmail.com?subject="+subject+"&body="+body;});
+
 document.getElementById("contactForm").addEventListener("submit",function(e){e.preventDefault();const d=new FormData(this);const subject=encodeURIComponent(d.get("subject")+" — Website enquiry");const body=encodeURIComponent("Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\n\n"+d.get("message"));window.location.href="mailto:amgad.katilou@gmail.com?subject="+subject+"&body="+body;});
 
 </script><!-- Pages deploy refresh -->
