@@ -1,4 +1,4 @@
-name: Deploy static website to GitHub Pages
+name: Deploy static website to GitHub Pages # refresh deployment
 on:
   push:
     branches: ["main"]
