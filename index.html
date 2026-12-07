@@ -138,7 +138,8 @@ function setLanguage(toArabic){
  document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";
  document.querySelectorAll("[data-k]").forEach(e=>{if(t[e.dataset.k]!==undefined)e.textContent=t[e.dataset.k]});
  document.querySelectorAll("[data-ph]").forEach(e=>{if(t[e.dataset.ph]!==undefined)e.placeholder=t[e.dataset.ph]});
- document.getElementById("toggle").textContent=ar?"English":"العربية";\n document.getElementById("toggle").setAttribute("aria-pressed",String(ar));
+ document.getElementById("toggle").textContent=ar?"English":"العربية";
+ document.getElementById("toggle").setAttribute("aria-pressed",String(ar));
  document.getElementById("toggle").setAttribute("aria-label",ar?"Switch language to English":"تغيير اللغة إلى العربية");
 }
 document.getElementById("toggle").addEventListener("click",()=>setLanguage(!ar));
