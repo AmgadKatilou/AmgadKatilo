@@ -1,0 +1,11 @@
+/* Safe enhancement layer — no existing images, content, or brand assets are modified. */
+:where(a, button, input, textarea, select, summary):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+button{ -webkit-tap-highlight-color:transparent; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{color:#8293a7;opacity:1}
+@media (hover:none){
+  .btn:hover,.card:hover{transform:none}
+}
