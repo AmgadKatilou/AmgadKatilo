@@ -1,0 +1,49 @@
+/* Shared refinement layer for CV and project detail pages */
+:root{--ui-accent:#39c5d9;--ui-line:#ffffff20;--ui-panel:#142238}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--ui-accent);outline-offset:4px}
+header{box-shadow:0 10px 35px #00000018}
+nav{min-height:74px}
+.brand{font-size:16px}
+.back,.lang,.btn{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.back:hover,.lang:hover,.btn:hover{border-color:var(--ui-accent);background:#39c5d916;transform:translateY(-1px)}
+.hero{padding-top:clamp(54px,7vw,82px);padding-bottom:clamp(30px,4vw,46px)}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.06;letter-spacing:-.055em}
+.sub{font-size:clamp(14px,1.5vw,16px);line-height:1.9;max-width:800px}
+.notice,.tag{border-radius:4px}
+.panel,.stat,.kpi,.section,header{box-shadow:0 16px 40px #00000016}
+.panel,.stat,.kpi{transition:border-color .2s ease,transform .2s ease}
+.panel:hover,.stat:hover,.kpi:hover{border-color:#39c5d955}
+.section-head{margin-top:42px;margin-bottom:18px}
+.section-head h2{font-size:clamp(22px,2.5vw,28px);line-height:1.2}
+.table-wrap{border-radius:7px}
+.table th{padding:14px}
+.table td{padding:13px}
+.callout{border-radius:0 5px 5px 0;line-height:1.8}
+footer{padding:28px 0}
+html[dir=rtl] h1{letter-spacing:0}
+html[dir=rtl] .callout{border-radius:5px 0 0 5px}
+@media(max-width:760px){
+  nav{min-height:62px}
+  .hero{padding-top:42px;padding-bottom:26px}
+  h1{font-size:clamp(34px,8vw,46px)}
+  .section-head{margin-top:32px}
+  .panel,.section{padding:17px}
+  .table th,.table td{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* CV page */
+body:has(.wrap>.top){background-image:radial-gradient(ellipse at 85% 0,#1c4058 0,transparent 43%),linear-gradient(150deg,#0b1018,#0d1520)}
+body:has(.wrap>.top) .wrap{width:min(940px,calc(100% - 36px));margin-top:42px}
+body:has(.wrap>.top) header{padding:clamp(25px,4vw,38px);border-radius:16px}
+body:has(.wrap>.top) .section{padding:clamp(22px,3.5vw,32px);border-radius:13px}
+body:has(.wrap>.top) .section h2{font-size:21px}
+body:has(.wrap>.top) .item{padding-bottom:17px;margin-bottom:17px}
+body:has(.wrap>.top) .chip{border-radius:6px;padding:8px 13px}
+body:has(.wrap>.top) .contact{gap:10px 18px;margin-top:16px}
+body:has(.wrap>.top) .contact span,body:has(.wrap>.top) .contact a{font-size:13px}
+@media(max-width:600px){
+  body:has(.wrap>.top) .wrap{margin-top:18px}
+  body:has(.wrap>.top) header,body:has(.wrap>.top) .section{padding:20px;border-radius:11px}
+}
