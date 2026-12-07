@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d16">
-<meta name="description" content="Amgad Katilou — Data & Reporting Analyst, Data Management, Monitoring & Operations."><meta name="color-scheme" content="dark"><meta property="og:title" content="Amgad Katilou | Personal Profile"><meta property="og:description" content="Data, reporting, monitoring and operations."><meta property="og:type" content="website">
+<meta name="description" content="Amgad Katilou — Data & Reporting Analyst, Data Management, Monitoring & Operations."><meta name="color-scheme" content="dark"><meta property="og:title" content="Amgad Katilou | Personal Profile"><meta property="og:description" content="Data, reporting, monitoring and operations."><meta property="og:type" content="website"><meta property="og:site_name" content="Amgad Katilou"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary">
 <title>Amgad Katilou | Personal Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="assets/site-enhancements.css">
 <style>
 :root{--bg:#080c14;--surface:#101a29;--surface2:#142238;--line:#26384e;--text:#f4f7fb;--muted:#a9b7c9;--accent:#39c5d9;--accent2:#8de2eb;--max:1120px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 Manrope,Arial,sans-serif;overflow-x:hidden}
@@ -138,7 +138,7 @@ function setLanguage(toArabic){
  document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";
  document.querySelectorAll("[data-k]").forEach(e=>{if(t[e.dataset.k]!==undefined)e.textContent=t[e.dataset.k]});
  document.querySelectorAll("[data-ph]").forEach(e=>{if(t[e.dataset.ph]!==undefined)e.placeholder=t[e.dataset.ph]});
- document.getElementById("toggle").textContent=ar?"English":"العربية";
+ document.getElementById("toggle").textContent=ar?"English":"العربية";\n document.getElementById("toggle").setAttribute("aria-pressed",String(ar));
  document.getElementById("toggle").setAttribute("aria-label",ar?"Switch language to English":"تغيير اللغة إلى العربية");
 }
 document.getElementById("toggle").addEventListener("click",()=>setLanguage(!ar));
