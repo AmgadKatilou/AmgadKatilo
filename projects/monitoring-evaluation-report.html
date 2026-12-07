@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c14">
+<meta name="description" content="A fictional Monitoring & Evaluation program performance review case study using synthetic data.">
+<title>Monitoring & Evaluation Report | Amgad Katilou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c14;--panel:#101a29;--panel2:#142238;--line:#293b50;--text:#f4f7fb;--muted:#a9b7c9;--cyan:#39c5d9;--mint:#75d7b1;--amber:#e7bd73;--red:#ed8d8d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.75 Manrope,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 5%,#1a466044,transparent 35%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#080c14ed;border-bottom:1px solid #ffffff15;backdrop-filter:blur(16px)}
+nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.15em}.brand b{color:var(--cyan)}
+.navright{display:flex;gap:9px;align-items:center}.back,.lang{border:1px solid #ffffff24;background:#ffffff08;color:var(--text);padding:8px 12px;border-radius:4px;font:700 11px Manrope;cursor:pointer}
+.hero{padding:64px 0 35px;border-bottom:1px solid #ffffff15}.notice{display:inline-flex;padding:7px 11px;border:1px solid #e7bd7355;background:#e7bd7310;color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.05em;border-radius:4px}
+.eyebrow{font:800 10px Manrope;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;margin:18px 0 8px}
+h1{font-size:clamp(36px,5.5vw,60px);line-height:1.08;letter-spacing:-.05em;margin:0 0 14px}.sub{max-width:780px;color:#c1cedb;font-size:15px;line-height:1.9;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tag{padding:6px 10px;border:1px solid #ffffff20;background:#101a29;color:#d4e3ee;font-size:10px;font-weight:700;border-radius:4px}
+main{padding:35px 0 75px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:35px 0 15px}.section-head h2{font-size:23px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi,.panel{border:1px solid #ffffff18;background:linear-gradient(145deg,#142238e8,#0d1623e8);border-radius:6px}.kpi{padding:18px}.kpi small{display:block;color:var(--muted);font-size:10px;font-weight:700}.kpi strong{display:block;font-size:31px;line-height:1.4;margin:4px 0}.kpi em{font-style:normal;color:var(--mint);font-size:10px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.panel{padding:21px;min-width:0}.panel h3{font-size:14px;margin:0 0 5px}.muted{font-size:10px;color:var(--muted);margin:0}
+.bars{display:grid;gap:15px;margin-top:22px}.bar{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:10px;font-size:10px;color:#dbe5ef}.track{height:9px;background:#ffffff12;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#248ca7,var(--cyan))}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.table-wrap{overflow-x:auto;border:1px solid #ffffff18;border-radius:5px}.table{width:100%;min-width:570px;border-collapse:collapse;font-size:10px}.table th{text-align:left;background:#0c1420;color:#91a5bb;font-size:9px;letter-spacing:.07em;text-transform:uppercase;padding:12px}.table td{padding:12px;border-top:1px solid #ffffff10;color:#d8e2ed}.status{display:inline-block;padding:3px 7px;border-radius:3px;font-size:9px;font-weight:800}.on{background:#75d7b11a;color:var(--mint)}.watch{background:#e7bd7318;color:var(--amber)}.risk{background:#ed8d8d18;color:var(--red)}
+.insights{display:grid;gap:12px}.insight{padding:13px;border:1px solid #ffffff16;background:#0c1522;border-radius:4px}.insight b{font-size:11px}.insight p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.callout{margin-top:15px;padding:14px;border-left:2px solid var(--cyan);background:#39c5d90d;color:#d0dce7;font-size:11px;line-height:1.85}
+footer{border-top:1px solid #ffffff15;padding:25px 0;color:#8293a8;font-size:10px}
+html[dir=rtl] body{font-family:Cairo,Arial,sans-serif}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0}html[dir=rtl] .eyebrow{letter-spacing:0;text-transform:none}html[dir=rtl] .table th,html[dir=rtl] .table td{text-align:right}html[dir=rtl] .callout{border-left:0;border-right:2px solid var(--cyan)}
+:where(a,button):focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(max-width:760px){.wrap{width:calc(100% - 30px)}.hero{padding:44px 0 26px}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.panel{padding:16px}.bar{grid-template-columns:85px 1fr 34px;gap:7px}nav{min-height:62px}}
+@media(max-width:390px){.kpi{padding:14px}.kpi strong{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="../assets/inner-page-enhancements.css">
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="../index.html">AMGAD<b>.</b></a><div class="navright"><a class="back" href="../index.html#portfolio" data-k="back">← Back to portfolio</a><button class="lang" id="lang">العربية</button></div></nav></div></header>
+<div class="wrap">
+<section class="hero">
+<div class="notice" data-k="demo">Illustrative case study · Synthetic data</div>
+<div class="eyebrow" data-k="eyebrow">Monitoring & Evaluation · Program performance</div>
+<h1 data-k="title">Program Performance Review</h1>
+<p class="sub" data-k="intro">A practical example of how monitoring data can be organized into a concise performance review, highlighting progress, delivery gaps and follow-up priorities.</p>
+<div class="tags"><span class="tag">Indicator tracking</span><span class="tag">Data quality</span><span class="tag">Performance reporting</span><span class="tag">Action planning</span></div>
+</section>
+<main>
+<div class="section-head"><h2 data-k="overview">Performance snapshot</h2><p data-k="period">Illustrative reporting period · Q1–Q2</p></div>
+<section class="kpis">
+<article class="kpi"><small data-k="planned">Planned activities</small><strong>120</strong><em data-k="planNote">Approved workplan</em></article>
+<article class="kpi"><small data-k="completed">Completed activities</small><strong>96</strong><em>80% <span data-k="ofPlan">of plan</span></em></article>
+<article class="kpi"><small data-k="ongoing">Ongoing activities</small><strong>18</strong><em data-k="inProgress">In progress</em></article>
+<article class="kpi"><small data-k="delayed">Delayed activities</small><strong>6</strong><em style="color:var(--amber)" data-k="needsFollowup">Needs follow-up</em></article>
+</section>
+<div class="section-head"><h2 data-k="delivery">Delivery by workstream</h2><p data-k="deliveryNote">Completed activities against plan</p></div>
+<div class="grid">
+<section class="panel"><h3 data-k="chartTitle">Completion rate</h3><p class="muted" data-k="chartSub">Illustrative workstream progress</p>
+<div class="bars">
+<div class="bar"><span data-k="training">Training</span><div class="track"><div class="fill" style="width:88%"></div></div><b>88%</b></div>
+<div class="bar"><span data-k="outreach">Community outreach</span><div class="track"><div class="fill" style="width:76%"></div></div><b>76%</b></div>
+<div class="bar"><span data-k="referrals">Referrals</span><div class="track"><div class="fill" style="width:82%"></div></div><b>82%</b></div>
+<div class="bar"><span data-k="followup">Follow-up visits</span><div class="track"><div class="fill" style="width:71%"></div></div><b>71%</b></div>
+</div><div class="legend"><span><i class="dot" style="background:var(--cyan)"></i><span data-k="completedRate">Completion rate</span></span></div>
+</section>
+<section class="panel"><h3 data-k="reading">What the numbers suggest</h3><p class="muted" data-k="readingSub">Example interpretation based on the synthetic dataset</p>
+<div class="insights">
+<div class="insight"><b data-k="insight1">Strongest delivery</b><p data-k="insight1Text">Training is ahead of the other workstreams at 88% completion.</p></div>
+<div class="insight"><b data-k="insight2">Priority gap</b><p data-k="insight2Text">Follow-up visits have the lowest completion rate and merit a closer review.</p></div>
+<div class="insight"><b data-k="insight3">Management attention</b><p data-k="insight3Text">Six delayed activities should be assigned owners and revised target dates.</p></div>
+</div></section>
+</div>
+<div class="section-head"><h2 data-k="indicators">Indicator tracker</h2><p data-k="indicatorNote">Example of a compact monitoring table</p></div>
+<div class="table-wrap"><table class="table"><thead><tr><th data-k="indicator">Indicator</th><th data-k="target">Target</th><th data-k="actual">Actual</th><th data-k="progress">Progress</th><th data-k="status">Status</th></tr></thead><tbody>
+<tr><td data-k="ind1">Participants reached</td><td>1,000</td><td>820</td><td>82%</td><td><span class="status on" data-k="onTrack">On track</span></td></tr>
+<tr><td data-k="ind2">Sessions delivered</td><td>120</td><td>96</td><td>80%</td><td><span class="status watch" data-k="monitor">Monitor</span></td></tr>
+<tr><td data-k="ind3">Follow-up completed</td><td>300</td><td>213</td><td>71%</td><td><span class="status risk" data-k="attention">Needs attention</span></td></tr>
+</tbody></table></div>
+<div class="section-head"><h2 data-k="actions">Recommended follow-up</h2><p data-k="actionsNote">Example actions for a program review discussion</p></div>
+<section class="panel">
+<div class="insights">
+<div class="insight"><b>01 · <span data-k="action1">Review follow-up capacity</span></b><p data-k="action1Text">Check staffing, scheduling and access constraints behind the lower follow-up completion rate.</p></div>
+<div class="insight"><b>02 · <span data-k="action2">Assign delayed activities</span></b><p data-k="action2Text">Confirm a responsible owner and realistic revised date for each delayed activity.</p></div>
+<div class="insight"><b>03 · <span data-k="action3">Validate source records</span></b><p data-k="action3Text">Cross-check activity logs and attendance records before finalizing the next reporting cycle.</p></div>
+</div>
+<div class="callout" data-k="caveat">All figures, indicators and findings on this page are fictional and created solely to demonstrate a reporting approach. They do not represent an actual program or organization.</div>
+</section>
+</main>
+<footer><div class="wrap"><span data-k="footer">Monitoring & Evaluation · Program Performance Review</span> · <a href="../index.html#portfolio" data-k="backFooter">Back to selected work</a></div></footer>
+</div>
+<script>
+const translations={
+en:{back:"← Back to portfolio",demo:"Illustrative case study · Synthetic data",eyebrow:"Monitoring & Evaluation · Program performance",title:"Program Performance Review",intro:"A practical example of how monitoring data can be organized into a concise performance review, highlighting progress, delivery gaps and follow-up priorities.",overview:"Performance snapshot",period:"Illustrative reporting period · Q1–Q2",planned:"Planned activities",planNote:"Approved workplan",completed:"Completed activities",ofPlan:"of plan",ongoing:"Ongoing activities",inProgress:"In progress",delayed:"Delayed activities",needsFollowup:"Needs follow-up",delivery:"Delivery by workstream",deliveryNote:"Completed activities against plan",chartTitle:"Completion rate",chartSub:"Illustrative workstream progress",training:"Training",outreach:"Community outreach",referrals:"Referrals",followup:"Follow-up visits",completedRate:"Completion rate",reading:"What the numbers suggest",readingSub:"Example interpretation based on the synthetic dataset",insight1:"Strongest delivery",insight1Text:"Training is ahead of the other workstreams at 88% completion.",insight2:"Priority gap",insight2Text:"Follow-up visits have the lowest completion rate and merit a closer review.",insight3:"Management attention",insight3Text:"Six delayed activities should be assigned owners and revised target dates.",indicators:"Indicator tracker",indicatorNote:"Example of a compact monitoring table",indicator:"Indicator",target:"Target",actual:"Actual",progress:"Progress",status:"Status",ind1:"Participants reached",ind2:"Sessions delivered",ind3:"Follow-up completed",onTrack:"On track",monitor:"Monitor",attention:"Needs attention",actions:"Recommended follow-up",actionsNote:"Example actions for a program review discussion",action1:"Review follow-up capacity",action1Text:"Check staffing, scheduling and access constraints behind the lower follow-up completion rate.",action2:"Assign delayed activities",action2Text:"Confirm a responsible owner and realistic revised date for each delayed activity.",action3:"Validate source records",action3Text:"Cross-check activity logs and attendance records before finalizing the next reporting cycle.",caveat:"All figures, indicators and findings on this page are fictional and created solely to demonstrate a reporting approach. They do not represent an actual program or organization.",footer:"Monitoring & Evaluation · Program Performance Review",backFooter:"Back to selected work"},
+ar:{back:"العودة إلى معرض الأعمال ←",demo:"دراسة توضيحية · بيانات افتراضية",eyebrow:"المتابعة والتقييم · أداء البرامج",title:"مراجعة أداء البرنامج",intro:"مثال عملي يوضح كيفية تنظيم بيانات المتابعة في مراجعة موجزة للأداء، مع إبراز التقدم وفجوات التنفيذ وأولويات المتابعة.",overview:"ملخص الأداء",period:"فترة تقرير توضيحية · الربع الأول والثاني",planned:"الأنشطة المخططة",planNote:"خطة العمل المعتمدة",completed:"الأنشطة المكتملة",ofPlan:"من الخطة",ongoing:"الأنشطة الجارية",inProgress:"قيد التنفيذ",delayed:"الأنشطة المتأخرة",needsFollowup:"تحتاج إلى متابعة",delivery:"التنفيذ حسب مسار العمل",deliveryNote:"الأنشطة المكتملة مقارنة بالخطة",chartTitle:"معدل الإنجاز",chartSub:"تقدم توضيحي لمسارات العمل",training:"التدريب",outreach:"التواصل المجتمعي",referrals:"الإحالات",followup:"زيارات المتابعة",completedRate:"معدل الإنجاز",reading:"ماذا تعني المؤشرات؟",readingSub:"قراءة توضيحية للبيانات الافتراضية",insight1:"أعلى مستوى تنفيذ",insight1Text:"يتقدم التدريب على بقية المسارات بمعدل إنجاز يبلغ 88٪.",insight2:"الفجوة ذات الأولوية",insight2Text:"تسجل زيارات المتابعة أقل معدل إنجاز وتحتاج إلى مراجعة أقرب.",insight3:"نقطة تتطلب اهتمام الإدارة",insight3Text:"ينبغي تحديد مسؤول وتاريخ مستهدف محدث لكل نشاط من الأنشطة الستة المتأخرة.",indicators:"متابعة المؤشرات",indicatorNote:"مثال على جدول متابعة مختصر",indicator:"المؤشر",target:"المستهدف",actual:"المتحقق",progress:"نسبة الإنجاز",status:"الحالة",ind1:"عدد المستفيدين الذين تم الوصول إليهم",ind2:"الجلسات المنفذة",ind3:"المتابعات المكتملة",onTrack:"وفق المستهدف",monitor:"تحت المراقبة",attention:"تحتاج إلى تدخل",actions:"إجراءات المتابعة المقترحة",actionsNote:"إجراءات نموذجية لمناقشتها في مراجعة البرنامج",action1:"مراجعة قدرة تنفيذ المتابعات",action1Text:"مراجعة توزيع فريق العمل والجدولة ومعوقات الوصول التي قد تفسر انخفاض معدل زيارات المتابعة.",action2:"تحديد مسؤول عن الأنشطة المتأخرة",action2Text:"تأكيد مسؤول واضح وتاريخ واقعي ومحدث لكل نشاط متأخر.",action3:"التحقق من السجلات المصدرية",action3Text:"مراجعة سجلات الأنشطة والحضور قبل اعتماد دورة التقرير التالية.",caveat:"جميع الأرقام والمؤشرات والنتائج في هذه الصفحة افتراضية، وتم إعدادها فقط لشرح أسلوب إعداد التقارير. ولا تمثل برنامجًا أو مؤسسة حقيقية.",footer:"المتابعة والتقييم · مراجعة أداء البرنامج",backFooter:"العودة إلى نماذج الأعمال"}
+};
+let ar=false;const button=document.getElementById("lang");
+button.addEventListener("click",()=>{ar=!ar;const t=ar?translations.ar:translations.en;document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";document.querySelectorAll("[data-k]").forEach(el=>{if(t[el.dataset.k])el.textContent=t[el.dataset.k]});button.textContent=ar?"English":"العربية";button.setAttribute("aria-pressed",String(ar))});
+</script>
+</body></html>
