@@ -1,0 +1,63 @@
+/* Light Mode — final site-wide readability layer.
+   Loaded after every existing stylesheet so these rules take precedence. */
+body.light-theme{
+  --bg:#edf4f7;--surface:#ffffff;--surface2:#e3eef3;--line:#bfd2dc;
+  --text:#172f40;--muted:#526979;--accent:#087f91;--accent2:#087f91;
+  color:#294457!important;
+  background:radial-gradient(ellipse at 80% 8%,#bcecf2,transparent 38%),linear-gradient(130deg,#f5fafc,#eaf3f7 60%,#dcebf1)!important;
+}
+body.light-theme :is(header,nav,.wrap,main,section,footer){color:#294457}
+body.light-theme header{background:rgba(245,250,252,.94)!important;border-color:#c7d9e2!important;box-shadow:0 8px 28px #17384a0d}
+body.light-theme :is(h1,h2,h3,h4,h5,h6){color:#102b3d!important}
+body.light-theme :is(p,li,dd,dt,label,figcaption,blockquote,.lead,.hero-tagline,.services-intro,.photo-category-head p,.timeline-item p,.timeline-date,.cv-note,.form-note){color:#405b6d!important}
+body.light-theme .hero .lead:first-of-type{color:#526979!important}
+body.light-theme .hero-tagline{color:#294457!important;opacity:1!important}
+body.light-theme .eyebrow,body.light-theme .section-kicker,
+body.light-theme .brand b,body.light-theme .service-index,
+body.light-theme .photo-location,body.light-theme .timeline-date{color:#087f91!important}
+body.light-theme h1 span,body.light-theme .hero h1 span{color:#087f91!important}
+body.light-theme :is(a,.links a,.footer-links a){color:#294d60}
+body.light-theme .links{color:#405b6d!important}
+body.light-theme .links a[aria-current="location"],body.light-theme .links a:hover{color:#087f91!important}
+body.light-theme :is(.card,.contact-form,.contact-side,.photo-item,.qr-panel,.service-card,.photo-intro,.contact-layout,.timeline-item,.stat,.xp-playground){
+  color:#294457!important;background:linear-gradient(145deg,#ffffff,#eaf3f7)!important;
+  border-color:#bfd2dc!important;box-shadow:0 10px 30px #17384a0b;
+}
+body.light-theme :is(.card p,.service-card p,.contact-side p,.photo-intro-copy>p:not(.photo-location),.photo-category-head p,.timeline-item p,.stat span){color:#526979!important}
+body.light-theme :is(.card h3,.service-card h3,.contact-side h3,.photo-category-head h3,.photo-intro-copy h2){color:#17364a!important}
+body.light-theme .chip{background:#eaf3f7!important;color:#17364a!important;border-color:#bfd5df!important}
+body.light-theme #skills .chip:nth-child(-n+3){background:#eaf3f7!important;color:#087080!important;border-color:#a9d1dc!important}
+body.light-theme :is(.btn,.btn:not(.primary),.cv-actions .btn,.contact-side .btn){
+  background:#ffffff!important;color:#17364a!important;border:1px solid #a9c8d3!important;
+}
+body.light-theme :is(.btn.primary,.services-cta .btn.primary){background:linear-gradient(110deg,#23b8d4,#45d9e7)!important;color:#07131b!important;border-color:#23b8d4!important}
+body.light-theme :is(.lang,.theme-toggle){background:#e8f4f7!important;color:#17364a!important;border-color:#a9cbd5!important}
+body.light-theme :is(input,textarea,select,.contact-form input,.contact-form textarea){
+  background:#ffffff!important;color:#102333!important;border-color:#bfd5df!important;
+}
+body.light-theme input::placeholder,body.light-theme textarea::placeholder{color:#718797!important;opacity:1}
+body.light-theme .services-cta{background:linear-gradient(90deg,#e4f5f8,#f8fcfd)!important;border-color:#bfd5df!important}
+body.light-theme .services-cta p{color:#294457!important}
+body.light-theme footer{color:#526979!important;border-color:#bfd5df!important}
+body.light-theme .portrait-frame:after{color:#526979!important}
+body.light-theme .float{background:#102b40!important;color:#edf7fb!important;border-color:#36d2e577!important}
+body.light-theme .float strong{color:#36d2e5!important}
+body.light-theme .float small{color:#c5d7e2!important}
+/* Keep the floating utility launcher and modal intentionally dark/high-contrast. */
+body.light-theme .xp-launchers{background:rgba(5,13,23,.94)!important}
+body.light-theme .xp-fab,body.light-theme .xp-icon-btn{background:linear-gradient(145deg,#14354a,#091725)!important;color:#dffaff!important}
+body.light-theme .xp-panel{background:linear-gradient(145deg,#fff,#e5f1f5)!important;color:#102333!important}
+body.light-theme .xp-panel :is(h2,h3,p,label,span,small){color:#294457!important}
+body.light-theme .xp-panel .xp-kicker,body.light-theme .xp-panel .xp-project-copy h3{color:#087f91!important}
+body.light-theme .xp-panel .xp-close{background:#eaf3f7!important;color:#17364a!important}
+body.light-theme .xp-panel :is(input,textarea,select){background:#fff!important;color:#102333!important}
+body.light-theme .xp-playground-head h2{color:#102b3d!important}
+body.light-theme .xp-playground :is(p,label,td,span){color:#405b6d!important}
+body.light-theme .xp-playground .xp-kicker,body.light-theme .xp-playground .xp-kpi strong{color:#087f91!important}
+body.light-theme .xp-table th{color:#087f91!important}
+body.light-theme .xp-discover-card{background:linear-gradient(145deg,#fff,#eaf5f8)!important;color:#123044!important;border-color:#bfd9e1!important}
+body.light-theme .xp-discover-card span{color:#526979!important}
+body.light-theme .xp-action,body.light-theme .xp-questions button{background:#eaf5f8!important;color:#087080!important;border-color:#a9d1dc!important}
+body.light-theme .xp-assistant-answer,body.light-theme .xp-entry,body.light-theme .xp-project-copy article{background:#f1f8fa!important;color:#294457!important;border-color:#bfd5df!important}
+body.light-theme .xp-entry p,body.light-theme .xp-note{color:#526979!important}
+body.light-theme ::selection{background:#39c5d966;color:#102333}
