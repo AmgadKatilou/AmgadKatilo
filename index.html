@@ -116,6 +116,25 @@ section{scroll-margin-top:112px}
   transition:opacity .32s ease,filter .32s ease,transform .32s cubic-bezier(.2,.8,.2,1),background .32s ease,padding .32s ease;
 }
 html[dir="rtl"] #career .timeline-item{transform-origin:right center}
+/* Make the complete experience row respond visually to hover, independently of JS. */
+#career .timeline:has(.timeline-item:hover) .timeline-item:not(:hover){
+  opacity:.25;filter:brightness(.42) saturate(.55) blur(.35px);transform:scale(.985)
+}
+#career .timeline-item:hover{
+  z-index:2;position:relative;transform:scale(1.035);
+  background:linear-gradient(90deg,rgba(22,76,94,.24),rgba(22,76,94,.045) 78%,transparent);
+  filter:drop-shadow(0 0 14px rgba(57,197,217,.12));
+  padding-left:25px;
+}
+#career .timeline-item:hover .timeline-dot{
+  transform:scale(1.45);border-color:#9af7ff;background:#9af7ff;
+  box-shadow:0 0 0 7px rgba(57,197,217,.16),0 0 13px 4px rgba(57,197,217,.72),0 0 28px rgba(57,197,217,.5);
+}
+#career .timeline-item:hover .timeline-date{text-shadow:0 0 12px rgba(57,197,217,.55);letter-spacing:.18em}
+#career .timeline-item:hover h3{color:#fff}
+#career .timeline-item:hover p{color:#d5e3ef}
+html[dir="rtl"] #career .timeline-item:hover{padding-left:0;padding-right:25px}
+@media(max-width:760px){#career .timeline-item:hover{transform:scale(1.015)}}
 #career .timeline-item.is-active{
   z-index:2;position:relative;
   transform:scale(1.035);
@@ -259,6 +278,7 @@ document.getElementById("contactForm").addEventListener("submit",function(e){e.p
    dot.setAttribute("aria-label","Highlight this career experience");
    /* Trigger the same focus effect anywhere across the experience row, not only on its dot. */
    item.addEventListener("pointerenter",()=>activate(item));
+   item.addEventListener("mouseover",()=>activate(item));
    dot.addEventListener("focus",()=>activate(item));
    dot.addEventListener("keydown",e=>{
      if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(item)}
