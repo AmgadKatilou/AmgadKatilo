@@ -125,3 +125,25 @@ html.light-theme .xp-panel .xp-kicker{color:#087f91}
 html.light-theme .xp-panel .xp-result{color:#17364a}
 html.light-theme .xp-panel .xp-questions button,
 html.light-theme .xp-panel .xp-action{color:#087080}
+
+
+/* Correct light-theme scope: the theme class is applied to BODY, not HTML */
+body.light-theme{color:#172f40}
+body.light-theme .hero .lead:first-of-type,
+body.light-theme .hero-tagline,
+body.light-theme .hero .lead[data-k="desc"]{color:#294457!important}
+body.light-theme .hero-tagline{opacity:1}
+body.light-theme .theme-toggle,
+body.light-theme .lang{color:#17364a!important;background:#e8f4f7!important;border-color:#9fcbd6!important}
+body.light-theme .btn:not(.primary){color:#17364a!important;background:#fff!important;border-color:#a9c8d3!important}
+body.light-theme .btn.primary{color:#07131b!important}
+body.light-theme .brand{color:#102b3d}
+body.light-theme .links,
+body.light-theme .links a{color:#405b6d}
+body.light-theme .links a:hover{color:#087f91}
+body.light-theme main :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,strong,b,summary,blockquote,figcaption){color:#294457}
+body.light-theme main :is(h1,h2,h3,h4,h5,h6){color:#102b3d}
+body.light-theme main :is(.eyebrow,.section-kicker,.timeline-date){color:#087f91}
+body.light-theme main .hero h1 .amgad-name-trigger{color:#102b3d}
+body.light-theme main .hero h1 span{color:#087f91}
+body.light-theme footer{color:#526979}
