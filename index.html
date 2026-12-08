@@ -165,12 +165,46 @@ html[dir="rtl"] #career .timeline-item.is-active{padding-left:0;padding-right:25
  #career .timeline-item,#career .timeline-dot{transition:none!important}
 }
 
+
+/* Interactive enhancements — spotlight, skills, theme and the one-click surprise */
+:root{--spot-x:50vw;--spot-y:35vh}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(360px circle at var(--spot-x) var(--spot-y),rgba(57,197,217,.085),transparent 72%);opacity:0;transition:opacity .25s}
+@media(hover:hover) and (pointer:fine){body.spotlight-on:after{opacity:1}}
+.theme-toggle{border:1px solid #39c5d955;background:#39c5d912;color:var(--accent2);padding:8px 12px;border-radius:4px;cursor:pointer;font:700 11px Manrope;white-space:nowrap}
+.amgad-name-trigger{appearance:none;border:0;background:none;color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;padding:0;cursor:pointer;position:relative}
+.amgad-name-trigger:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.amgad-name-trigger:hover:after,.amgad-name-trigger:focus-visible:after{transform:scaleX(1)}
+.skill-insight{margin-top:18px;padding:16px 18px;border:1px solid #39c5d955;border-radius:7px;background:linear-gradient(120deg,#123044aa,#0b1724);color:#dceaf3;font-size:12px;line-height:1.8}
+.skill-insight strong{display:block;color:var(--accent2);font-size:13px;margin-bottom:4px}
+#skills .chip{cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+#skills .chip:hover,#skills .chip:focus-visible,#skills .chip[aria-pressed="true"]{transform:translateY(-2px);border-color:var(--accent);background:#39c5d91c;outline:none}
+.surprise-toast{position:fixed;left:50%;bottom:28px;z-index:1200;transform:translate(-50%,18px) scale(.96);width:min(430px,calc(100% - 32px));padding:22px 24px;border:1px solid #58d9e8a8;border-radius:12px;background:linear-gradient(145deg,#102b40f5,#071321f5);box-shadow:0 20px 70px #0009;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.surprise-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.surprise-toast strong{display:block;color:#a4f3fb;font-size:17px;margin-bottom:5px}
+.surprise-toast span{display:block;color:#c0d2df;font-size:12px}
+.light-theme{--bg:#edf4f7;--surface:#fff;--surface2:#e3eef3;--line:#c7d9e2;--text:#102333;--muted:#526979;color:var(--text);background:radial-gradient(ellipse at 80% 8%,#bcecf2,transparent 38%),linear-gradient(130deg,#f5fafc,#eaf3f7 60%,#dcebf1)}
+.light-theme:before{display:none}
+.light-theme header{background:#f3f9fbeF;border-color:#1023331c}
+.light-theme .links{color:#526979}
+.light-theme .card,.light-theme .contact-form,.light-theme .contact-side,.light-theme .photo-item,.light-theme .qr-panel{background:linear-gradient(145deg,#fff,#edf5f8);border-color:#b9d0dc}
+.light-theme .card p,.light-theme .services-intro,.light-theme .photo-intro-copy>p:not(.photo-location),.light-theme .contact-side p{color:#526979}
+.light-theme .chip{background:#eaf3f7;color:#17364a;border-color:#bfd5df}
+.light-theme .contact-form input,.light-theme .contact-form textarea{background:#fff;color:#102333;border-color:#bfd5df}
+.light-theme .contact-form label,.light-theme .case-body b{color:#17364a}
+.light-theme footer{color:#526979;border-color:#bfd5df}
+.light-theme .photo-intro{background:linear-gradient(120deg,#fff,#e7f2f6);border-color:#bfd5df}
+.light-theme .skill-insight{background:linear-gradient(120deg,#e2f4f7,#fff);color:#17364a}
+.light-theme .surprise-toast{background:linear-gradient(145deg,#fff,#e5f3f7);box-shadow:0 20px 70px #18384a33}
+.light-theme .surprise-toast span{color:#526979}
+@media(max-width:760px){.theme-toggle{padding:7px 9px;font-size:10px}.surprise-toast{bottom:18px}}
+@media(prefers-reduced-motion:reduce){body:after,.surprise-toast,.amgad-name-trigger:after{transition:none}}
+
 </style>
 <link rel="stylesheet" href="assets/site-enhancements.css"><link rel="stylesheet" href="assets/mockup-v3.css">
 </head><body>
-<a class="skip-link" href="#mainContent" data-k="skip">Skip to content</a><div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div><header><div class="wrap"><nav aria-label="Main navigation"><a class="brand" href="#home">AMGAD<b>.</b></a><div class="links"><a href="#about" data-k="nav1">About</a><a href="#career" data-k="nav2">Career</a><a href="#education" data-k="nav3">Education</a><a href="#skills" data-k="nav4">Skills</a><a href="#services" data-k="nav5">Services</a><a href="#portfolio" data-k="nav6">Portfolio</a><a href="#contact" data-k="nav7">Contact</a></div><button class="lang" id="toggle">العربية</button></nav></div></header>
+<a class="skip-link" href="#mainContent" data-k="skip">Skip to content</a><div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div><header><div class="wrap"><nav aria-label="Main navigation"><a class="brand" href="#home">AMGAD<b>.</b></a><div class="links"><a href="#about" data-k="nav1">About</a><a href="#career" data-k="nav2">Career</a><a href="#education" data-k="nav3">Education</a><a href="#skills" data-k="nav4">Skills</a><a href="#services" data-k="nav5">Services</a><a href="#portfolio" data-k="nav6">Portfolio</a><a href="#contact" data-k="nav7">Contact</a></div><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Light mode ◐</button><button class="lang" id="toggle">العربية</button></nav></div></header>
 <main class="wrap" id="mainContent">
-<div class="hero" id="home"><div><div class="eyebrow" data-k="tag">Personal · Professional · Creative</div><h1>Amgad <span>Katilou</span></h1><p class="lead" data-k="intro">DATA & REPORTING ANALYST | DATA MANAGEMENT | MONITORING & OPERATIONS</p><p class="hero-tagline" data-k="tagline">I organize data, strengthen reporting, and support better day-to-day decisions.</p><p class="lead" data-k="desc">Data and reporting professional with experience in data entry, data management, reporting, monitoring support and operational coordination — alongside a creative passion for mobile photography.</p><a class="btn primary" href="#contact" data-k="heroContact">Let’s work together ↗</a><a class="btn" href="cv.html" data-k="reviewCv">Review CV ↗</a></div><div class="visual"><button class="image-open portrait-open" type="button" data-full="https://raw.githubusercontent.com/AmgadKatilou/AmgadKatilo/main/assets/amgad-portrait.webp" aria-label="Open portrait full size"><img class="portrait" src="/AmgadKatilo/assets/amgad-portrait.webp?v=2" alt="Portrait of Amgad Katilou" fetchpriority="high"></button><div class="float"><strong>Data · Reporting</strong><small>Structured thinking. Clear outcomes.</small></div></div></div>
+<div class="hero" id="home"><div><div class="eyebrow" data-k="tag">Personal · Professional · Creative</div><h1><button class="amgad-name-trigger" type="button" aria-label="A little surprise">Amgad</button> <span>Katilou</span></h1><p class="lead" data-k="intro">DATA & REPORTING ANALYST | DATA MANAGEMENT | MONITORING & OPERATIONS</p><p class="hero-tagline" data-k="tagline">I organize data, strengthen reporting, and support better day-to-day decisions.</p><p class="lead" data-k="desc">Data and reporting professional with experience in data entry, data management, reporting, monitoring support and operational coordination — alongside a creative passion for mobile photography.</p><a class="btn primary" href="#contact" data-k="heroContact">Let’s work together ↗</a><a class="btn" href="cv.html" data-k="reviewCv">Review CV ↗</a></div><div class="visual"><button class="image-open portrait-open" type="button" data-full="https://raw.githubusercontent.com/AmgadKatilou/AmgadKatilo/main/assets/amgad-portrait.webp" aria-label="Open portrait full size"><img class="portrait" src="/AmgadKatilo/assets/amgad-portrait.webp?v=2" alt="Portrait of Amgad Katilou" fetchpriority="high"></button><div class="float"><strong>Data · Reporting</strong><small>Structured thinking. Clear outcomes.</small></div></div></div>
 <section id="about"><div class="eyebrow" data-k="aboutTag">01 / About</div><h2 data-k="aboutTitle">More than one side. One personal identity.</h2><div class="grid"><article class="card"><h3 data-k="pro">Professional</h3><p data-k="proText">Data management, reporting, monitoring, operations, customer service and computer services.</p></article><article class="card"><h3 data-k="creative">Creative</h3><p data-k="creativeText">Mobile photography, visual storytelling and creative image editing through Amgad Mobile Photographer.</p></article></div><div class="stats"><div class="stat"><strong>8+</strong><span data-k="statCareer">Career milestones</span></div><div class="stat"><strong>B2</strong><span data-k="statEnglish">English proficiency</span></div><div class="stat"><strong>Excel</strong><span data-k="statExcel">Intermediate</span></div></div></section>
 <section id="career"><div class="eyebrow" data-k="careerTag">02 / Career</div><h2 data-k="careerTitle">Professional experience</h2><div class="timeline">
 <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">APR 2024 — PRESENT</div><h3>East Sound Computer Services</h3><p data-k="east">Sales Manager · April 2024 – Present</p></div>
@@ -183,7 +217,7 @@ html[dir="rtl"] #career .timeline-item.is-active{padding-left:0;padding-right:25
 <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">AUG 2005 — DEC 2007</div><h3>Al-Mohandes Company for Computer Services</h3><p data-k="moh">Customer Service Representative · August 2005 – December 2007</p></div>
 </div></section>
 <section id="education"><div class="eyebrow" data-k="eduTag">03 / Education</div><h2 data-k="eduTitle">Education & certifications</h2><article class="card"><h3 data-k="degree">Bachelor's Degree in Computer Science</h3><p data-k="degreeText">Delta Higher Institute for Computer · 2001 – 2005</p></article><p class="lead" data-k="certs">MCSE · IT for Business Success (HP) · CRM · Social Media Marketing · Art of Great Communication (Vodafone) · Team Building & Connection Skills · Information Security · Child Protection · GBV Awareness</p></section>
-<section id="skills"><div class="eyebrow" data-k="skillTag">04 / Skills</div><h2 data-k="skillTitle">Tools & capabilities</h2><div class="chips"><span class="chip">Microsoft Excel · Intermediate</span><span class="chip">Looker Studio</span><span class="chip">Power BI · Basic familiarity</span><span class="chip">Data Management</span><span class="chip">Data Quality & Validation</span><span class="chip">Reporting</span><span class="chip">Monitoring</span><span class="chip">CRM</span><span class="chip">Customer Service</span><span class="chip">Arabic · Native</span><span class="chip">English · Upper-Intermediate (B2)</span></div></section>
+<section id="skills"><div class="eyebrow" data-k="skillTag">04 / Skills</div><h2 data-k="skillTitle">Tools & capabilities</h2><div class="chips"><span class="chip">Microsoft Excel · Intermediate</span><span class="chip">Looker Studio</span><span class="chip">Power BI · Basic familiarity</span><span class="chip">Data Management</span><span class="chip">Data Quality & Validation</span><span class="chip">Reporting</span><span class="chip">Monitoring</span><span class="chip">CRM</span><span class="chip">Customer Service</span><span class="chip">Arabic · Native</span><span class="chip">English · Upper-Intermediate (B2)</span></div><div class="skill-insight" id="skillInsight" aria-live="polite" hidden></div></section>
 <section id="services"><div class="eyebrow" data-k="servicesTag">05 / Services</div><h2 data-k="servicesTitle">Practical support for your next step.</h2><p class="services-intro" data-k="servicesIntro">Freelance support across professional documents, data organization and clear reporting — shaped around the needs of each project.</p><div class="grid services-grid">
 <article class="card service-card"><span class="service-index">01</span><h3 data-k="serviceCvTitle">CV Writing & ATS Formatting</h3><p data-k="serviceCvText">Clear, well-structured CVs that present experience and skills professionally, with attention to ATS-friendly formatting.</p><div class="chips"><span class="chip">CV Writing</span><span class="chip">ATS</span><span class="chip">Formatting</span></div></article>
 <article class="card service-card"><span class="service-index">02</span><h3 data-k="servicePortfolioTitle">Professional Portfolio Creation</h3><p data-k="servicePortfolioText">Organize projects, skills and work samples into a focused portfolio that makes your professional profile easier to explore.</p><div class="chips"><span class="chip">Portfolio</span><span class="chip">Project Presentation</span></div></article>
@@ -295,4 +329,79 @@ document.getElementById("contactForm").addEventListener("submit",function(e){e.p
 })();
 
 </script>
+
+<script>
+/* Cursor spotlight, theme switch, skill insights, animated highlights and one-click Easter egg */
+(function(){
+ const root=document.documentElement,body=document.body;
+ const themeButton=document.getElementById("themeToggle");
+ const langButton=document.getElementById("toggle");
+ const nameButton=document.querySelector(".amgad-name-trigger");
+ const skillBox=document.getElementById("skillInsight");
+ const prefersReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const isArabic=()=>root.lang==="ar";
+ const refreshLabels=()=>{
+   if(themeButton){themeButton.textContent=body.classList.contains("light-theme")?(isArabic()?"الوضع الداكن ◐":"Dark mode ◐"):(isArabic()?"الوضع الفاتح ◐":"Light mode ◐");}
+ };
+ if(themeButton){
+   themeButton.addEventListener("click",()=>{
+     const light=body.classList.toggle("light-theme");
+     themeButton.setAttribute("aria-pressed",String(light));refreshLabels();
+   });
+   refreshLabels();
+   if(langButton)new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilter:["lang"]});
+ }
+ if(!prefersReduced && matchMedia("(hover:hover) and (pointer:fine)").matches){
+   let raf=0;
+   window.addEventListener("pointermove",e=>{
+     if(raf)return;
+     raf=requestAnimationFrame(()=>{root.style.setProperty("--spot-x",e.clientX+"px");root.style.setProperty("--spot-y",e.clientY+"px");body.classList.add("spotlight-on");raf=0;});
+   },{passive:true});
+   document.addEventListener("pointerleave",()=>body.classList.remove("spotlight-on"));
+ }
+ const skillNotes={
+  "Microsoft Excel · Intermediate":["Excel","Organizing data, formulas, cleaning, summaries and practical reporting workflows.","تنظيم البيانات واستخدام المعادلات والتنظيف والملخصات والتقارير العملية."],
+  "Looker Studio":["Looker Studio","Building and presenting clear visual reports from connected data sources.","إنشاء وعرض تقارير مرئية واضحة من مصادر البيانات المتصلة."],
+  "Power BI · Basic familiarity":["Power BI","Basic familiarity only; no advanced DAX or dashboard expertise is implied.","معرفة أساسية فقط، دون ادعاء خبرة متقدمة في DAX أو لوحات المعلومات."],
+  "Data Management":["Data Management","Keeping records structured, consistent and easier to maintain.","تنظيم السجلات والحفاظ على اتساقها وسهولة إدارتها."],
+  "Data Quality & Validation":["Data Quality & Validation","Checking completeness, consistency and validity before information is used.","مراجعة اكتمال البيانات واتساقها وصحتها قبل استخدامها."],
+  "Reporting":["Reporting","Turning organized information into clear summaries for review and decisions.","تحويل المعلومات المنظمة إلى ملخصات واضحة للمراجعة واتخاذ القرار."],
+  "Monitoring":["Monitoring","Following activities, records and progress against agreed information needs.","متابعة الأنشطة والسجلات والتقدم وفق احتياجات المعلومات."],
+  "CRM":["CRM","Maintaining customer records and a consistent history of interactions.","إدارة بيانات العملاء والاحتفاظ بسجل متسق للتعاملات."],
+  "Customer Service":["Customer Service","Supporting users, responding to requests and keeping communication organized.","دعم المستخدمين والاستجابة للطلبات وتنظيم التواصل."],
+  "Arabic · Native":["Arabic","Native language.","اللغة الأم."],
+  "English · Upper-Intermediate (B2)":["English · B2","Upper-intermediate English proficiency.","مستوى فوق المتوسط في اللغة الإنجليزية."]
+ };
+ document.querySelectorAll("#skills .chip").forEach(chip=>{
+   const label=chip.textContent.trim(),note=skillNotes[label];if(!note)return;
+   chip.setAttribute("tabindex","0");chip.setAttribute("role","button");chip.setAttribute("aria-pressed","false");
+   const show=()=>{
+     document.querySelectorAll("#skills .chip[aria-pressed='true']").forEach(x=>x.setAttribute("aria-pressed","false"));
+     chip.setAttribute("aria-pressed","true");
+     skillBox.hidden=false;skillBox.innerHTML="<strong>"+note[0]+"</strong>"+(isArabic()?note[2]:note[1]);
+   };
+   chip.addEventListener("click",show);chip.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show();}});
+ });
+ if(nameButton){
+   const toast=document.createElement("div");toast.className="surprise-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");
+   toast.innerHTML="<strong>✨ A little moment of creativity</strong><span>Thanks for stopping by. Keep exploring, stay curious, and see the world through your own lens.</span>";
+   body.appendChild(toast);let timer;
+   nameButton.addEventListener("click",()=>{
+     toast.innerHTML=isArabic()?"<strong>✨ لحظة صغيرة من الإبداع</strong><span>شكرًا لزيارتك... خليك فضولي، وشوف العالم دايمًا من زاويتك الخاصة.</span>":"<strong>✨ A little moment of creativity</strong><span>Thanks for stopping by. Keep exploring, stay curious, and see the world through your own lens.</span>";
+     toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),4200);
+   });
+ }
+ /* Animate only the already-published numeric career milestone; never invent visitor or performance totals. */
+ const milestone=document.querySelector("#about .stats .stat:first-child strong");
+ if(milestone && !prefersReduced){
+   const original=milestone.textContent.trim(),target=parseInt(original,10);
+   if(Number.isFinite(target)){
+     milestone.textContent="0";
+     const animate=()=>{const start=performance.now(),duration=950;const step=now=>{const p=Math.min(1,(now-start)/duration);milestone.textContent=Math.round(target*(1-Math.pow(1-p,3)))+(original.includes("+")?"+":"");if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+     if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){animate();obs.disconnect();}},{threshold:.5});obs.observe(milestone);}else animate();
+   }
+ }
+})();
+</script>
+
 </body></html>
