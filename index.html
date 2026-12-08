@@ -310,14 +310,23 @@ document.getElementById("contactForm").addEventListener("submit",function(e){e.p
      const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
      audio ||= new Ctx();if(audio.state==="suspended")audio.resume();
      const t=audio.currentTime;
-     [880,1320].forEach((hz,i)=>{
-       const osc=audio.createOscillator(),gain=audio.createGain();
-       osc.type="sine";osc.frequency.setValueAtTime(hz,t);
-       gain.gain.setValueAtTime(.0001,t);
-       gain.gain.exponentialRampToValueAtTime(i===0?.035:.014,t+.014);
-       gain.gain.exponentialRampToValueAtTime(.0001,t+.42);
-       osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.44);
-     });
+     // Soft coffee drop: a rounded liquid plop with a subtle cup resonance.
+     const drop=audio.createOscillator(),dropGain=audio.createGain();
+     drop.type="sine";drop.frequency.setValueAtTime(920,t);
+     drop.frequency.exponentialRampToValueAtTime(360,t+.11);
+     dropGain.gain.setValueAtTime(.0001,t);
+     dropGain.gain.exponentialRampToValueAtTime(.10,t+.008);
+     dropGain.gain.exponentialRampToValueAtTime(.0001,t+.18);
+     drop.connect(dropGain);dropGain.connect(audio.destination);
+     drop.start(t);drop.stop(t+.19);
+     const cup=audio.createOscillator(),cupGain=audio.createGain();
+     cup.type="sine";cup.frequency.setValueAtTime(590,t+.02);
+     cup.frequency.exponentialRampToValueAtTime(455,t+.21);
+     cupGain.gain.setValueAtTime(.0001,t+.02);
+     cupGain.gain.exponentialRampToValueAtTime(.018,t+.035);
+     cupGain.gain.exponentialRampToValueAtTime(.0001,t+.25);
+     cup.connect(cupGain);cupGain.connect(audio.destination);
+     cup.start(t+.02);cup.stop(t+.26);
    }catch(e){}
  }
  function activate(item){
