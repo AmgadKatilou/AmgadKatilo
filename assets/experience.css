@@ -99,3 +99,29 @@ body.xp-ambient-on .xp-fab{box-shadow:0 0 0 3px #39c5d922,0 0 30px #39c5d944}
  .xp-guestbook input,.xp-guestbook textarea{font-size:16px}
 }
 @media(max-width:380px){.xp-launchers .xp-fab{font-size:10px}.xp-kpi strong{font-size:17px}}
+
+
+/* Light mode readability pass: override dark-theme fixed text colors site-wide */
+html.light-theme body{color:#172f40}
+html.light-theme main :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,strong,b,summary,blockquote,figcaption,.lead,.hero-tagline,.timeline-item h3,.timeline-item p,.case-body b,.case-body p,.form-note,.cv-note,.photo-location,.photo-intro-copy,.services-intro,.visitor-counter-label){color:#294457}
+html.light-theme main :is(h1,h2,h3,h4,h5,h6){color:#102b3d}
+html.light-theme main :is(.eyebrow,.section-kicker,.timeline-date,.brand b,#skills .chip:nth-child(-n+3),.case-study summary,.visitor-counter strong){color:#087f91}
+html.light-theme main :is(.hero-tagline,.hero .lead:first-of-type){color:#294457}
+html.light-theme main :is(.card,.contact-form,.contact-side,.photo-item,.qr-panel,.contact-layout,.timeline-item){color:#294457}
+html.light-theme main :is(.card p,.timeline-item p,.form-note,.cv-note,.contact-side p,.photo-intro-copy>p:not(.photo-location)){color:#526979}
+html.light-theme main :is(.card h3,.contact-side h3,.case-body b){color:#17364a}
+html.light-theme main :is(input,textarea,select){color:#102333;background:#fff;border-color:#bfd5df}
+html.light-theme main input::placeholder,
+html.light-theme main textarea::placeholder{color:#718797;opacity:1}
+html.light-theme main :is(.btn:not(.primary),.chip){color:#17364a}
+html.light-theme main .btn.primary{color:#07131b}
+html.light-theme footer{color:#526979}
+html.light-theme .xp-playground :is(h2,h3,p,label,span,td){color:#294457}
+html.light-theme .xp-playground .xp-kicker,
+html.light-theme .xp-playground .xp-kpi strong{color:#087f91}
+html.light-theme .xp-playground .xp-table th{color:#087f91}
+html.light-theme .xp-panel :is(h2,h3,p,label,span,small){color:#294457}
+html.light-theme .xp-panel .xp-kicker{color:#087f91}
+html.light-theme .xp-panel .xp-result{color:#17364a}
+html.light-theme .xp-panel .xp-questions button,
+html.light-theme .xp-panel .xp-action{color:#087080}
