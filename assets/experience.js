@@ -17,7 +17,38 @@
  const launch=document.createElement("div");launch.className="xp-launchers";launch.innerHTML='<button class="xp-icon-btn" id="xpCommand" title="Command center" aria-label="Command center">⌘</button><button class="xp-fab" id="xpAssistant"></button><button class="xp-icon-btn" id="xpSound" title="Ambient sound" aria-label="Ambient sound">♫</button>';document.body.appendChild(launch);
  launch.querySelector("#xpCommand").onclick=command;launch.querySelector("#xpCommand").textContent="⌘ Menu";
  let audio=null,sound=false;
- function chime(){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio ||= new C();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=660;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.28);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.3)}catch(e){}}
+ function chime(){if(!sound)return;try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  audio ||= new C();if(audio.state==="suspended")audio.resume();
+  const now=audio.currentTime;
+  // A tiny coffee drop: rounded liquid plop, a soft ceramic-cup resonance,
+  // and a very short splash. No bell-like sustained high note.
+  const drop=audio.createOscillator(),dropGain=audio.createGain();
+  drop.type="sine";
+  drop.frequency.setValueAtTime(980,now);
+  drop.frequency.exponentialRampToValueAtTime(390,now+.105);
+  dropGain.gain.setValueAtTime(.0001,now);
+  dropGain.gain.exponentialRampToValueAtTime(.11,now+.008);
+  dropGain.gain.exponentialRampToValueAtTime(.0001,now+.19);
+  drop.connect(dropGain);dropGain.connect(audio.destination);
+  drop.start(now);drop.stop(now+.2);
+  const cup=audio.createOscillator(),cupGain=audio.createGain();
+  cup.type="sine";cup.frequency.setValueAtTime(610,now+.018);
+  cup.frequency.exponentialRampToValueAtTime(470,now+.22);
+  cupGain.gain.setValueAtTime(.0001,now+.018);
+  cupGain.gain.exponentialRampToValueAtTime(.022,now+.03);
+  cupGain.gain.exponentialRampToValueAtTime(.0001,now+.27);
+  cup.connect(cupGain);cupGain.connect(audio.destination);
+  cup.start(now+.018);cup.stop(now+.28);
+  const length=Math.floor(audio.sampleRate*.075),buffer=audio.createBuffer(1,length,audio.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+  const splash=audio.createBufferSource(),filter=audio.createBiquadFilter(),splashGain=audio.createGain();
+  splash.buffer=buffer;filter.type="bandpass";filter.frequency.value=2100;filter.Q.value=.7;
+  splashGain.gain.setValueAtTime(.0001,now);
+  splashGain.gain.exponentialRampToValueAtTime(.012,now+.006);
+  splashGain.gain.exponentialRampToValueAtTime(.0001,now+.075);
+  splash.connect(filter);filter.connect(splashGain);splashGain.connect(audio.destination);splash.start(now);
+ }catch(e){}}
  function refresh(){const c=t();launch.querySelector("#xpAssistant").textContent=c.assistant;launch.querySelector("#xpSound").title=sound?c.soundOn:c.soundOff;launch.querySelector("#xpSound").setAttribute("aria-label",sound?c.soundOn:c.soundOff);document.querySelectorAll("[data-xp-text]").forEach(el=>el.textContent=c[el.dataset.xpText]||el.textContent)}
  launch.querySelector("#xpSound").onclick=()=>{sound=!sound;document.body.classList.toggle("xp-ambient-on",sound);refresh();chime()};
  launch.querySelector("#xpAssistant").onclick=assistant;
