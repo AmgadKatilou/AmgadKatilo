@@ -432,6 +432,9 @@ document.getElementById("contactForm").addEventListener("submit",function(e){e.p
  document.body.appendChild(balloon);
  const arabic=()=>document.documentElement.lang==="ar";
  const format=n=>Number(n).toLocaleString(arabic()?"ar-EG":"en-US");
+ const label=total.parentElement.querySelector(".visitor-counter-label");
+ const refreshLabel=()=>{if(label)label.textContent=arabic()?"عدد الزوار الفريدين":"Unique visitors";};
+ refreshLabel();new MutationObserver(refreshLabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  function showWelcome(number){
    balloon.innerHTML=arabic()
     ?"<strong>أهلاً بيك! 🎉</strong><span>أنت الزائر رقم "+format(number)+"</span>"
