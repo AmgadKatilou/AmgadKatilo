@@ -1,0 +1,21 @@
+/* Coffee Moments — warm, quiet, brand-aligned time-of-day greeting */
+#coffee-moments{position:fixed;z-index:1200;right:26px;bottom:26px;width:min(390px,calc(100vw - 32px));padding:1px;border:1px solid #bd8757a8;border-radius:22px;background:linear-gradient(135deg,#d8a16b,#71452b 48%,#2b1b12);box-shadow:0 22px 70px #08050399,0 0 34px #c58a5522;color:#f6f0e7;opacity:0;visibility:hidden;transform:translate3d(0,18px,0) scale(.98);transition:opacity .42s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .42s;pointer-events:none;direction:ltr}
+#coffee-moments.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
+#coffee-moments .cm-inner{position:relative;overflow:hidden;min-height:190px;padding:21px 22px 19px;border-radius:21px;background:radial-gradient(ellipse at 100% 0%,#b77b4733,transparent 48%),linear-gradient(125deg,#382419f5,#211711f7 72%);isolation:isolate}
+#coffee-moments .cm-inner:after{content:"";position:absolute;z-index:-1;right:-16px;bottom:-43px;width:180px;height:180px;border:1px solid #d5a16b28;border-radius:50%;box-shadow:0 0 0 15px #d5a16b08,0 0 0 34px #d5a16b06}
+#coffee-moments .cm-top{display:flex;align-items:center;gap:8px;margin-bottom:17px;color:#e5b47e;font:700 11px/1.2 Manrope,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#coffee-moments .cm-mark{display:grid;place-items:center;width:27px;height:27px;border:1px solid #c58a5577;border-radius:50%;background:#c58a551b;font-size:15px}
+#coffee-moments .cm-close{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border:1px solid #e8d9c433;border-radius:50%;background:#ffffff08;color:#f6f0e7;font-size:19px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+#coffee-moments .cm-close:hover{background:#c58a5533;border-color:#d8a16b}
+#coffee-moments .cm-title{max-width:290px;margin:0 0 8px;color:#f6e7d5;font:700 clamp(23px,3vw,29px)/1.12 Georgia,serif;letter-spacing:-.025em}
+#coffee-moments .cm-copy{max-width:270px;margin:0;color:#d6c2ae;font:400 13px/1.65 Manrope,Arial,sans-serif}
+#coffee-moments .cm-bottom{display:flex;align-items:center;gap:10px;margin-top:17px}
+#coffee-moments .cm-cta{padding:9px 15px;border:1px solid #e2b47f;border-radius:999px;background:linear-gradient(120deg,#c58a55,#e1b17a);color:#28190f;font:800 11px/1 Manrope,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 18px #09050344}
+#coffee-moments .cm-time{color:#bda58f;font:500 10px/1.4 Manrope,Arial,sans-serif}
+#coffee-moments .cm-art{position:absolute;right:18px;bottom:19px;z-index:-1;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#d9a36c28,transparent 68%);font-size:57px;filter:drop-shadow(0 10px 14px #08050388);opacity:.9}
+#coffee-moments[dir="rtl"]{right:auto;left:26px;direction:rtl}
+#coffee-moments[dir="rtl"] .cm-close{margin-left:0;margin-right:auto}
+#coffee-moments[dir="rtl"] .cm-art{right:auto;left:18px}
+#coffee-moments[dir="rtl"] .cm-title,#coffee-moments[dir="rtl"] .cm-copy{font-family:Cairo,Arial,sans-serif}
+@media(max-width:600px){#coffee-moments,#coffee-moments[dir="rtl"]{right:12px;left:12px;bottom:14px;width:auto}#coffee-moments .cm-inner{min-height:168px;padding:17px 17px 15px}#coffee-moments .cm-top{margin-bottom:12px}#coffee-moments .cm-title{font-size:24px;max-width:250px}#coffee-moments .cm-copy{max-width:235px;font-size:12px}#coffee-moments .cm-art{right:9px;bottom:12px;width:74px;height:74px;font-size:47px}#coffee-moments[dir="rtl"] .cm-art{right:auto;left:9px}}
+@media(prefers-reduced-motion:reduce){#coffee-moments{transition:none;transform:none}}
