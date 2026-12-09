@@ -122,7 +122,7 @@ document.querySelectorAll("[data-study-en]").forEach(el=>{el.textContent=el.data
   valid:i<230
  }));
  const $=id=>document.getElementById(id);
- const center=$("center"),month=$("month"),search=$("search");
+ let center=$("center"),month=$("month"),search=$("search");
  const dict={
   en:{allCenters:"All centers",allMonths:"All months",showing:"records shown",completed:"Completed",progress:"In progress",pending:"Pending",pass:"Passed",review:"Review",empty:"No records match these filters.",months:["January","February","March","April","May","June"]},
   ar:{allCenters:"كل المراكز",allMonths:"كل الشهور",showing:"سجلات معروضة",completed:"مكتمل",progress:"قيد التنفيذ",pending:"لم يبدأ",pass:"مطابق",review:"مراجعة",empty:"لا توجد سجلات تطابق عوامل التصفية.",months:["يناير","فبراير","مارس","أبريل","مايو","يونيو"]}
@@ -162,7 +162,8 @@ document.querySelectorAll("[data-study-en]").forEach(el=>{el.textContent=el.data
  for(const id of ["center","month","search","langBtn"]){
   const old=$(id),fresh=old.cloneNode(true);old.replaceWith(fresh);
  }
- $("center").addEventListener("change",render);
+ center=$("center");month=$("month");search=$("search");
+ center.addEventListener("change",render);
  $("month").addEventListener("change",render);
  $("search").addEventListener("input",render);
  $("langBtn").addEventListener("click",setLanguage);
