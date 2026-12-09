@@ -1,4 +1,4 @@
-name: Deploy static website to GitHub Pages # refresh deployment
+name: Deploy static website to GitHub Pages # deployment retry after artifact lookup issue
 on:
   push:
     branches: ["main"]
