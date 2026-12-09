@@ -1,0 +1,37 @@
+/* Step 2 — Career Explorer + richer Data Lab + case-study polish */
+.career-explorer{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 26px}
+.career-filter{appearance:none;border:1px solid #a96e3e77;border-radius:999px;padding:9px 15px;background:#302116;color:#ead8c3;font:700 11px Manrope,Arial,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.career-filter[aria-pressed="true"],.career-filter:hover{background:linear-gradient(135deg,#9a6845,#68452f);border-color:#e2b987;color:#fff5e8;transform:translateY(-1px)}
+.career-filter-count{display:inline-block;margin-inline-start:6px;opacity:.75;font-variant-numeric:tabular-nums}
+.timeline-item[hidden]{display:none!important}
+.career-selection{margin:14px 0 22px;padding:14px 17px;border:1px solid var(--cin-line);border-radius:13px;background:linear-gradient(120deg,#3a281d99,#211711cc);color:#ead8c3;font-size:12px;line-height:1.7}
+.career-selection strong{color:#e2b987}
+body.light-theme .career-filter{background:#fffaf2;color:#493023;border-color:#cba77e}
+body.light-theme .career-filter[aria-pressed="true"],body.light-theme .career-filter:hover{background:linear-gradient(135deg,#c69a6b,#9a6845);color:#fffaf2}
+body.light-theme .career-selection{background:linear-gradient(120deg,#fffaf2,#efe1cf);color:#493023}
+.data-viz-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(180px,.65fr);gap:18px;margin-top:22px}
+.data-viz-card{min-width:0;padding:17px;border:1px solid #a96e3e55;border-radius:14px;background:#21171188}
+.data-viz-title{margin:0 0 12px;color:#e2b987;font:800 11px Manrope,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.data-viz-bars{display:grid;gap:13px}
+.data-viz-row{display:grid;grid-template-columns:95px minmax(0,1fr) 28px;gap:9px;align-items:center;color:#ead8c3;font-size:11px}
+.data-viz-track{height:9px;border-radius:99px;background:#ffffff13;overflow:hidden}
+.data-viz-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9a6845,#e2b987);transition:width .35s ease}
+.data-viz-row output{text-align:end;color:#e2b987;font-variant-numeric:tabular-nums}
+.data-viz-insight{display:flex;flex-direction:column;justify-content:center;gap:7px}
+.data-viz-insight strong{color:#e2b987;font:700 26px Manrope,Arial,sans-serif}
+.data-viz-insight span{color:#c9b6a2;font-size:11px;line-height:1.6}
+body.light-theme .data-viz-card{background:#fffaf2;border-color:#d8b990}
+body.light-theme .data-viz-row{color:#493023}
+body.light-theme .data-viz-track{background:#49302316}
+body.light-theme .data-viz-insight span{color:#72563f}
+body.light-theme .data-viz-title,body.light-theme .data-viz-row output,body.light-theme .data-viz-insight strong{color:#9a6845}
+#portfolio .case-study{border-color:var(--cin-line);border-radius:12px;padding:12px 14px;background:#9a68450b}
+#portfolio .case-study summary{cursor:pointer;color:#d6a36d;font-weight:800}
+#portfolio .case-study[open]{background:#9a684510}
+#portfolio .case-body{padding-top:12px}
+#portfolio .case-body>div{padding:10px 0;border-top:1px solid var(--cin-line)}
+#portfolio .case-body b{color:#e2b987}
+#portfolio .case-body p{line-height:1.75}
+body.light-theme #portfolio .case-study summary,body.light-theme #portfolio .case-body b{color:#9a6845}
+@media(max-width:650px){.data-viz-panel{grid-template-columns:1fr}.data-viz-row{grid-template-columns:78px minmax(0,1fr) 25px}.career-explorer{gap:7px}.career-filter{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.data-viz-fill,.career-filter{transition:none}}
