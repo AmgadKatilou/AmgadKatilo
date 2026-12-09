@@ -126,3 +126,23 @@ html{zoom:.90}
 
 /* Explicit desktop hero separation */
 @media (min-width: 901px){.hero{column-gap:clamp(100px,13vw,170px)!important}}
+
+
+/* Contact section refresh: remove the redundant form and give social links a clear, generous layout. */
+#contact .contact-links-panel{width:100%;padding:clamp(28px,4vw,48px);border:1px solid #8b6245;background:linear-gradient(135deg,rgba(63,42,29,.96),rgba(39,25,17,.98));border-radius:20px;box-shadow:0 22px 55px #09060455}
+#contact .contact-links-heading{margin-bottom:26px}
+#contact .contact-links-heading h3{margin:0 0 7px;color:#f6ecdf;font:700 clamp(23px,3vw,30px)/1.25 Georgia,serif}
+#contact .contact-links-heading p{margin:0;color:#cfb9a2;font-size:14px}
+#contact .contact-links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#contact .contact-link-card{min-width:0;min-height:112px;display:flex;align-items:center;gap:17px;padding:20px 22px;border:1px solid #755039;border-radius:15px;background:linear-gradient(145deg,#38271d,#291b14);color:#f6ecdf;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+#contact .contact-link-card:hover,#contact .contact-link-card:focus-visible{transform:translateY(-4px);border-color:#d19a68;background:linear-gradient(145deg,#493222,#302015);box-shadow:0 14px 30px #08050366;outline:none}
+#contact .contact-link-icon{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border:1px solid #a8754d88;border-radius:16px;background:#1e140f;color:#edc38f}
+#contact .contact-link-icon svg{width:27px;height:27px;fill:currentColor}
+#contact .contact-link-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:5px}
+#contact .contact-link-copy strong{font-size:17px;font-weight:800;color:#f8ecdc;line-height:1.3}
+#contact .contact-link-copy small{font-size:12px;line-height:1.5;color:#cfb9a2;overflow-wrap:anywhere}
+#contact .contact-link-arrow{font-size:20px;color:#edc38f;transition:transform .2s ease}
+#contact .contact-link-card:hover .contact-link-arrow{transform:translate(3px,-3px)}
+html[dir=rtl] #contact .contact-link-card:hover .contact-link-arrow{transform:translate(-3px,-3px)}
+@media(max-width:680px){#contact .contact-links-panel{padding:23px 18px;border-radius:16px}#contact .contact-links-grid{grid-template-columns:1fr;gap:12px}#contact .contact-link-card{min-height:94px;padding:16px 17px;gap:14px}#contact .contact-link-icon{width:50px;height:50px;flex-basis:50px}}
+@media(prefers-reduced-motion:reduce){#contact .contact-link-card,#contact .contact-link-arrow{transition:none}}
