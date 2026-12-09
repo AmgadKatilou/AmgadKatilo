@@ -119,3 +119,7 @@ section:not(#home):before{content:"";display:block;width:76px;height:2px;backgro
 #career .timeline-item{border-left:2px solid #b77b4c!important}
 #skills .chip{box-shadow:inset 0 1px #fff2,0 8px 22px #08050344!important}
 @media(max-width:760px){.hero .visual{width:min(100%,330px)!important;margin-inline:auto!important}.hero .visual .image-open{width:min(100%,280px)!important}.hero .visual .float{right:-8px!important;bottom:26px!important;min-width:175px!important}.hero .visual:before{inset:4px 12px!important}}
+
+
+/* Site-wide visual scale: a gentle zoom-out across the entire portfolio. */
+html{zoom:.90}
