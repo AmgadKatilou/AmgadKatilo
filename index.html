@@ -200,18 +200,21 @@ body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;backg
 @media(prefers-reduced-motion:reduce){body:after,.surprise-toast,.amgad-name-trigger:after{transition:none}}
 
 
-/* Unique visitor counter and welcome balloon */
-.visitor-counter{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #39c5d944;border-radius:7px;background:#102238;color:#dceaf3;width:max-content;max-width:100%}
-.visitor-counter-label{font-size:10px;color:var(--muted);font-weight:700}
-.visitor-counter strong{font:800 17px Manrope;color:var(--accent2);font-variant-numeric:tabular-nums}
-.visitor-welcome{position:fixed;top:94px;right:22px;z-index:1100;max-width:min(340px,calc(100% - 32px));padding:13px 17px;border:1px solid #55d7e6a8;border-radius:12px;background:linear-gradient(145deg,#102b40f5,#071321f5);box-shadow:0 14px 45px #0008;color:#eefaff;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .3s,transform .3s}
+/* Unique visitor counter and welcome balloon — Coffee Atelier palette */
+.visitor-counter{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #a96e3e88;border-radius:9px;background:linear-gradient(145deg,#3a281d,#2b1d15);color:#f2e6d5;width:max-content;max-width:100%;box-shadow:0 10px 26px #10090545,inset 0 1px #f8e8d00b}
+.visitor-counter-label{font-size:10px;color:#cfbba6;font-weight:700}
+.visitor-counter strong{font:800 17px Manrope;color:#e2b987;font-variant-numeric:tabular-nums}
+.visitor-welcome{position:fixed;top:94px;right:22px;z-index:1100;max-width:min(340px,calc(100% - 32px));padding:13px 17px;border:1px solid #c58a55a8;border-radius:12px;background:linear-gradient(145deg,#4b3020f5,#21150ff5);box-shadow:0 14px 45px #10090580;color:#f6ecdf;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .3s,transform .3s}
 .visitor-welcome.show{opacity:1;transform:translateY(0)}
-.visitor-welcome strong{display:block;color:#a4f3fb;font-size:13px}
-.visitor-welcome span{font-size:10px;color:#c0d2df}
+.visitor-welcome strong{display:block;color:#e2b987;font-size:13px}
+.visitor-welcome span{font-size:10px;color:#d3bca4}
 html[dir=rtl] .visitor-welcome{right:auto;left:22px}
-.light-theme .visitor-counter{background:#fff;border-color:#bfd5df;color:#17364a}
-.light-theme .visitor-welcome{background:linear-gradient(145deg,#fff,#e5f3f7);color:#17364a}
-.light-theme .visitor-welcome span{color:#526979}
+.light-theme .visitor-counter{background:linear-gradient(145deg,#fffaf2,#efe1cf);border-color:#cba77e;color:#493023}
+.light-theme .visitor-counter-label{color:#72563f}
+.light-theme .visitor-counter strong{color:#9a6845}
+.light-theme .visitor-welcome{background:linear-gradient(145deg,#fffaf2,#efe1cf);border-color:#cba77e;color:#493023;box-shadow:0 14px 45px #49302326}
+.light-theme .visitor-welcome strong{color:#9a6845}
+.light-theme .visitor-welcome span{color:#72563f}
 @media(max-width:760px){.visitor-welcome{top:118px;right:12px}html[dir=rtl] .visitor-welcome{left:12px}.footer-inner .visitor-counter{order:3}}
 
 </style>
