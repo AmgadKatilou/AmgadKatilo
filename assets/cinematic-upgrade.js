@@ -42,18 +42,37 @@
  }
  updateClock();setInterval(updateClock,15000);
  if(status)status.textContent=ar()?words.ar.loading:words.en.loading;
- /* IP-derived city/country only; no GPS permission or precise coordinates are requested. */
- fetch("https://ipapi.co/json/",{headers:{Accept:"application/json"},cache:"no-store"})
-  .then(r=>{if(!r.ok)throw new Error("Location lookup unavailable");return r.json()})
-  .then(data=>{
-   const city=typeof data.city==="string"?data.city.trim():"";
-   const country=typeof data.country_name==="string"?data.country_name.trim():"";
-   if(data.timezone&&typeof data.timezone==="string")visitorTimeZone=data.timezone;
-   if(place){place.dataset.city=city;place.dataset.country=country}
-   if(status)status.hidden=true;
-   if(place){const name=[city,country].filter(Boolean).join(", ");place.textContent=name?(ar()?"أنت تزورنا من "+name:"You are visiting us from "+name):(ar()?words.ar.unavailable:words.en.unavailable)}
-   updateClock();
-  }).catch(()=>{if(status){status.textContent=ar()?words.ar.unavailable:words.en.unavailable}if(place)place.textContent=ar()?"الموقع التقريبي غير متاح":"Approximate location unavailable"});
+ /* IP-derived city/country only; no GPS permission or precise coordinates are requested.
+    Try two independent providers so one blocked or unavailable endpoint does not break the location label. */
+ async function lookupApproximateLocation(){
+  const providers=[
+   async()=>{const r=await fetch("https://ipwho.is/",{headers:{Accept:"application/json"},cache:"no-store",credentials:"omit"});if(!r.ok)throw new Error("ipwho unavailable");const d=await r.json();if(d.success===false)throw new Error("ipwho lookup failed");return {city:d.city,country:d.country,timezone:d.timezone&&d.timezone.id}},
+   async()=>{const r=await fetch("https://ipapi.co/json/",{headers:{Accept:"application/json"},cache:"no-store",credentials:"omit"});if(!r.ok)throw new Error("ipapi unavailable");const d=await r.json();if(d.error)throw new Error("ipapi lookup failed");return {city:d.city,country:d.country_name,timezone:d.timezone}}
+  ];
+  for(const provider of providers){
+   try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),6500);
+    try{
+     const data=await Promise.race([provider(),new Promise((_,reject)=>controller.signal.addEventListener("abort",()=>reject(new Error("Location request timed out")),{once:true}))]);
+     clearTimeout(timer);
+     const city=typeof data.city==="string"?data.city.trim():"";
+     const country=typeof data.country==="string"?data.country.trim():"";
+     if(!city&&!country)throw new Error("No approximate place returned");
+     if(data.timezone&&typeof data.timezone==="string")visitorTimeZone=data.timezone;
+     if(place){place.dataset.city=city;place.dataset.country=country}
+     if(status)status.hidden=true;
+     const name=[city,country].filter(Boolean).join(", ");
+     if(place)place.textContent=ar()?"أنت تزورنا من "+name:"You are visiting us from "+name;
+     updateClock();
+     return;
+    }catch(error){clearTimeout(timer);throw error}
+   }catch(error){/* Try the next provider. */}
+  }
+  if(status)status.textContent=ar()?"الموقع غير متاح حاليًا":"Location unavailable right now";
+  if(place)place.textContent=ar()?"تعذر تحديد المدينة التقريبية":"Could not determine approximate city";
+ }
+ lookupApproximateLocation();
  const toggle=doc.getElementById("toggle");
  if(toggle)new MutationObserver(applyLanguage).observe(root,{attributes:true,attributeFilter:["lang"]});
  function onScroll(){
