@@ -107,3 +107,18 @@
  #services .service-card p{display:block;margin-bottom:13px}
  #services .service-card .service-guide-link{margin-top:0}
 }
+
+
+/* Final alignment: service number and title form a true two-column heading in both LTR and RTL. */
+#services .service-card{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:0;align-content:start}
+#services .service-card .service-index{position:static;grid-column:1;grid-row:1;width:30px;height:27px;margin:0}
+#services .service-card h3{grid-column:2;grid-row:1;align-self:center;min-height:27px;padding:0;margin:0 0 12px!important}
+#services .service-card p,#services .service-card .service-guide-link{grid-column:1/-1}
+#services .service-card p{margin:0 0 14px}
+#services .service-card .service-guide-link{justify-self:start}
+#services .service-card:hover,#services .service-card:focus-within{transform:translateY(-2px)}
+@media(max-width:600px){
+ #services .service-card{grid-template-columns:28px minmax(0,1fr);column-gap:9px}
+ #services .service-card .service-index{width:28px;height:26px}
+ #services .service-card h3{min-height:26px}
+}
