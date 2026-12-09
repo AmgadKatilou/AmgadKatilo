@@ -462,8 +462,8 @@ document.getElementById("contactForm").addEventListener("submit",function(e){e.p
  refreshLabel();new MutationObserver(refreshLabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  function showWelcome(number){
    balloon.innerHTML=arabic()
-    ?"<strong>أهلاً بيك! 🎉</strong><span>أنت الزائر رقم "+format(number)+"</span>"
-    :"<strong>Welcome! 🎉</strong><span>You are visitor number "+format(number)+"</span>";
+    ?"<strong>أهلاً بيك! 🎉</strong><span>إجمالي الزوار الفريدين: "+format(number)+"</span>"
+    :"<strong>Welcome! 🎉</strong><span>Total unique visitors: "+format(number)+"</span>";
    requestAnimationFrame(()=>balloon.classList.add("show"));
    window.setTimeout(()=>balloon.classList.remove("show"),4800);
  }
