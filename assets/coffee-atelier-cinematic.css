@@ -123,3 +123,6 @@ section:not(#home):before{content:"";display:block;width:76px;height:2px;backgro
 
 /* Site-wide visual scale: a gentle zoom-out across the entire portfolio. */
 html{zoom:.90}
+
+/* Explicit desktop hero separation */
+@media (min-width: 901px){.hero{column-gap:clamp(100px,13vw,170px)!important}}
