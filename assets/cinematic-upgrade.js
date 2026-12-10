@@ -52,12 +52,12 @@
    box-shadow:0 8px 24px rgba(184,138,85,.16);
   }
   .hero .btn.primary:hover{background:linear-gradient(135deg,#e6c99c,#c69a65)}
-  .hero .portrait-frame{max-width:290px}
-  .hero .portrait-frame:before{
+  .hero .visual{max-width:290px}
+  .hero .visual:before{
    border-color:rgba(211,173,123,.62);inset:-15px 15px 15px -15px;
    box-shadow:12px 12px 0 rgba(184,138,85,.055);
   }
-  .hero .portrait-frame:after{color:#c5a77d;letter-spacing:.18em}
+  .hero .visual:after{color:#c5a77d;letter-spacing:.18em}
   .hero .portrait{
    border-color:rgba(232,210,180,.3);
    filter:saturate(.88) contrast(1.06);
@@ -68,15 +68,15 @@
    radial-gradient(ellipse at 92% 12%,rgba(104,65,43,.25),transparent 42%),
    linear-gradient(242deg,#100c0a 0%,#21150f 54%,#120e0b 100%)}
   html[dir=rtl] .hero:after{background:linear-gradient(270deg,#b88b56,rgba(255,255,255,.13) 66%,transparent)}
-  html[dir=rtl] .hero .portrait-frame:before{inset:-15px -15px 15px 15px}
+  html[dir=rtl] .hero .visual:before{inset:-15px -15px 15px 15px}
   @media(max-width:760px){
    .hero{margin-top:12px;padding:54px 23px 62px;gap:43px;border-radius:2px}
    .hero:after{left:23px;right:23px}
    .hero>div:first-child{max-width:none}
    .hero h1{font-size:clamp(43px,11vw,59px);margin:17px 0}
    .hero .hero-tagline{font-size:15px}
-   .hero .portrait-frame{max-width:230px}
-   .hero .portrait-frame:after{font-size:8px}
+   .hero .visual{max-width:230px}
+   .hero .visual:after{font-size:8px}
   }
   @media(max-width:380px){
    .hero{padding-left:18px;padding-right:18px}
