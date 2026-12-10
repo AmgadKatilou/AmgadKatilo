@@ -14,13 +14,13 @@
   #about .about-lead{max-width:830px;color:#e7d3b7;font-size:clamp(17px,2vw,21px);line-height:1.85;font-weight:600;margin:0 0 12px}
   #about .about-copy{max-width:790px;color:#c8b9a8;font-size:15px;line-height:2;margin:0}
   #about .about-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:38px}
-  #about .about-panel{position:relative;min-height:150px;padding:25px 27px 26px;border:1px solid rgba(202,160,103,.27);border-radius:3px;background:linear-gradient(135deg,rgba(65,43,29,.42),rgba(19,14,11,.78));transition:transform .25s,border-color .25s,background .25s}
-  #about .about-panel:hover{transform:translateY(-3px);border-color:rgba(224,184,126,.65);background:linear-gradient(135deg,rgba(82,54,34,.5),rgba(22,15,11,.86))}
+  #about .about-panel{position:relative;min-height:150px;padding:25px 27px 26px;border:0;border-radius:22px;background:linear-gradient(135deg,rgba(65,43,29,.42),rgba(19,14,11,.78));transition:transform .25s,background .25s;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+  #about .about-panel:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(82,54,34,.5),rgba(22,15,11,.86))}
   #about .about-index{display:block;color:#b88b56;font:700 10px Manrope,sans-serif;letter-spacing:.2em;margin-bottom:12px}
   #about .about-panel h3{font-size:18px;color:#f0dfc7;margin:0 0 8px;font-weight:700}
   #about .about-panel p{font-size:13px;line-height:1.9;color:#c8b9a8;margin:0}
   #about .about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin-top:22px}
-  #about .about-stat{padding:14px 16px;border-top:1px solid rgba(202,160,103,.35);background:rgba(255,255,255,.018)}
+  #about .about-stat{padding:14px 16px;border:0;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 1px rgba(255,255,255,.025)}
   #about .about-stat strong{display:block;color:#d9b47e;font:600 24px Georgia,"Times New Roman",serif;margin-bottom:3px}
   #about .about-stat span{display:block;color:#bfb09f;font-size:11px;line-height:1.6}
   #about .about-signoff{display:inline-block;margin:28px 0 0;padding:0 0 8px;border-bottom:1px solid #b88b56;color:#d9b47e;font-size:14px;font-weight:600;letter-spacing:.01em}
