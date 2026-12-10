@@ -1,4 +1,4 @@
-name: Deploy static website to GitHub Pages # clean retry after transient Pages artifact lookup failure
+name: Deploy static website to GitHub Pages # clean deployment retry after duplicate artifact collision
 on:
   push:
     branches: ["main"]
