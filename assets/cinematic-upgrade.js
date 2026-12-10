@@ -5,6 +5,30 @@
  const aboutEditorial=doc.createElement("style");
  aboutEditorial.id="about-editorial-refresh";
  aboutEditorial.textContent=`
+  /* Education editorial refresh. Scoped only to #education. */
+  #education.education-editorial{position:relative;isolation:isolate;overflow:hidden;padding:clamp(62px,7vw,88px) clamp(22px,4vw,54px);margin-top:22px;background:radial-gradient(ellipse at 88% 5%,rgba(176,126,69,.12),transparent 38%),linear-gradient(125deg,#17100c 0%,#21150f 54%,#120d0a 100%);border:1px solid rgba(205,166,112,.13);border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.16)}
+  #education.education-editorial>.eyebrow{color:#c9a574;margin-bottom:18px}
+  #education .education-heading{max-width:850px}
+  #education .education-heading h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,4.8vw,58px);line-height:1.12;letter-spacing:-.035em;color:#f4eadb;margin:0 0 14px}
+  #education .education-lead{max-width:720px;color:#c8b9a8;font-size:15px;line-height:1.9;margin:0}
+  #education .education-degree{margin-top:34px;padding:25px 28px;border:0;border-radius:22px;background:linear-gradient(115deg,rgba(75,49,32,.48),rgba(25,17,12,.82));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+  #education .education-kicker{display:block;color:#c9a574;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  #education .education-degree-main{display:flex;align-items:center;gap:20px;margin-top:18px}
+  #education .education-mark{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(201,165,116,.12);color:#d9b47e;font:600 15px Georgia,serif}
+  #education .education-degree h3{font-family:Georgia,"Times New Roman",serif;color:#f0dfc7;font-size:clamp(20px,2.4vw,27px);line-height:1.35;margin:0 0 8px}
+  #education .education-degree p{color:#c8b9a8;font-size:13px;line-height:1.8;margin:0}
+  #education .education-certificates{margin-top:34px}
+  #education .education-cert-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+  #education .education-count{color:#d9b47e;font:500 19px Georgia,serif}
+  #education .education-cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #education .education-cert{min-height:58px;display:flex;align-items:center;padding:14px 17px;border-radius:15px;background:rgba(255,255,255,.035);color:#d8c9b7;font-size:12px;line-height:1.7;box-shadow:inset 0 1px rgba(255,255,255,.025);transition:background .2s,transform .2s}
+  #education .education-cert:hover{background:rgba(201,165,116,.09);transform:translateY(-2px)}
+  html[dir=rtl] #education.education-editorial{background:radial-gradient(ellipse at 12% 5%,rgba(176,126,69,.12),transparent 38%),linear-gradient(235deg,#17100c 0%,#21150f 54%,#120d0a 100%)}
+  html[dir=rtl] #education .education-heading h2,html[dir=rtl] #education .education-degree h3{font-family:Cairo,Arial,sans-serif;letter-spacing:0;line-height:1.45}
+  html[dir=rtl] #education .education-kicker{letter-spacing:0}
+  @media(max-width:760px){#education.education-editorial{padding:54px 21px 60px;margin-top:12px}#education .education-heading h2{font-size:clamp(32px,8.5vw,44px);line-height:1.3}#education .education-lead{font-size:13px}#education .education-degree{padding:22px 20px;margin-top:26px}#education .education-degree-main{gap:14px}#education .education-mark{flex-basis:40px;width:40px;height:40px}#education .education-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#education .education-cert{min-height:54px;padding:12px;font-size:11px}}
+  @media(max-width:390px){#education .education-cert-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){#education .education-cert{transition:none}}
   /* Text-first About refresh. Scoped to #about; other sections remain untouched. */
   #about.about-editorial{position:relative;isolation:isolate;overflow:hidden;padding:clamp(66px,8vw,100px) clamp(22px,4vw,54px);margin-top:22px;background:radial-gradient(ellipse at 92% 8%,rgba(176,126,69,.13),transparent 38%),linear-gradient(125deg,#17100c 0%,#21150f 52%,#120d0a 100%);border:1px solid rgba(205,166,112,.16);border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.18)}
   #about.about-editorial:after{content:"";position:absolute;left:clamp(22px,4vw,54px);right:clamp(22px,4vw,54px);bottom:0;height:1px;background:linear-gradient(90deg,#b88b56,rgba(255,255,255,.12),transparent);pointer-events:none}
