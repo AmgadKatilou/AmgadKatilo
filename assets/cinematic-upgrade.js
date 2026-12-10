@@ -2,6 +2,50 @@
 (function(){
  const doc=document,root=doc.documentElement;
 
+ const aboutEditorial=doc.createElement("style");
+ aboutEditorial.id="about-editorial-refresh";
+ aboutEditorial.textContent=`
+  /* Text-first About refresh. Scoped to #about; other sections remain untouched. */
+  #about.about-editorial{position:relative;isolation:isolate;overflow:hidden;padding:clamp(66px,8vw,100px) clamp(22px,4vw,54px);margin-top:22px;background:radial-gradient(ellipse at 92% 8%,rgba(176,126,69,.13),transparent 38%),linear-gradient(125deg,#17100c 0%,#21150f 52%,#120d0a 100%);border:1px solid rgba(205,166,112,.16);border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.18)}
+  #about.about-editorial:after{content:"";position:absolute;left:clamp(22px,4vw,54px);right:clamp(22px,4vw,54px);bottom:0;height:1px;background:linear-gradient(90deg,#b88b56,rgba(255,255,255,.12),transparent);pointer-events:none}
+  #about.about-editorial>.eyebrow{color:#c9a574;margin-bottom:24px}
+  #about .about-intro{max-width:920px;position:relative;z-index:1}
+  #about .about-intro h2{max-width:850px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,5.1vw,62px);line-height:1.13;letter-spacing:-.035em;color:#f4eadb;margin:0 0 24px}
+  #about .about-lead{max-width:830px;color:#e7d3b7;font-size:clamp(17px,2vw,21px);line-height:1.85;font-weight:600;margin:0 0 12px}
+  #about .about-copy{max-width:790px;color:#c8b9a8;font-size:15px;line-height:2;margin:0}
+  #about .about-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:38px}
+  #about .about-panel{position:relative;min-height:150px;padding:25px 27px 26px;border:1px solid rgba(202,160,103,.27);border-radius:3px;background:linear-gradient(135deg,rgba(65,43,29,.42),rgba(19,14,11,.78));transition:transform .25s,border-color .25s,background .25s}
+  #about .about-panel:hover{transform:translateY(-3px);border-color:rgba(224,184,126,.65);background:linear-gradient(135deg,rgba(82,54,34,.5),rgba(22,15,11,.86))}
+  #about .about-index{display:block;color:#b88b56;font:700 10px Manrope,sans-serif;letter-spacing:.2em;margin-bottom:12px}
+  #about .about-panel h3{font-size:18px;color:#f0dfc7;margin:0 0 8px;font-weight:700}
+  #about .about-panel p{font-size:13px;line-height:1.9;color:#c8b9a8;margin:0}
+  #about .about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin-top:22px}
+  #about .about-stat{padding:14px 16px;border-top:1px solid rgba(202,160,103,.35);background:rgba(255,255,255,.018)}
+  #about .about-stat strong{display:block;color:#d9b47e;font:600 24px Georgia,"Times New Roman",serif;margin-bottom:3px}
+  #about .about-stat span{display:block;color:#bfb09f;font-size:11px;line-height:1.6}
+  #about .about-signoff{display:inline-block;margin:28px 0 0;padding:0 0 8px;border-bottom:1px solid #b88b56;color:#d9b47e;font-size:14px;font-weight:600;letter-spacing:.01em}
+  html[dir=rtl] #about.about-editorial{background:radial-gradient(ellipse at 8% 8%,rgba(176,126,69,.13),transparent 38%),linear-gradient(235deg,#17100c 0%,#21150f 52%,#120d0a 100%)}
+  html[dir=rtl] #about .about-intro h2{font-family:Cairo,Arial,sans-serif;letter-spacing:0;line-height:1.45}
+  html[dir=rtl] #about .about-panel h3{font-family:Cairo,Arial,sans-serif}
+  html[dir=rtl] #about .about-signoff{letter-spacing:0}
+  @media(max-width:760px){
+   #about.about-editorial{padding:58px 21px 64px;margin-top:12px}
+   #about .about-intro h2{font-size:clamp(33px,9vw,46px);line-height:1.35;margin-bottom:18px}
+   #about .about-lead{font-size:16px;line-height:1.9}
+   #about .about-copy{font-size:13px;line-height:2}
+   #about .about-panels{grid-template-columns:1fr;margin-top:28px;gap:11px}
+   #about .about-panel{min-height:unset;padding:21px}
+   #about .about-stats{gap:8px}
+   #about .about-stat{padding:12px 10px}
+   #about .about-stat strong{font-size:21px}
+   #about .about-stat span{font-size:10px}
+   #about .about-signoff{font-size:12px;line-height:1.9}
+  }
+  @media(max-width:390px){#about .about-stats{grid-template-columns:1fr}#about .about-stat{display:flex;align-items:center;gap:12px}#about .about-stat strong{min-width:62px;margin:0}}
+  @media(prefers-reduced-motion:reduce){#about .about-panel{transition:none}}
+ `;
+ doc.head.appendChild(aboutEditorial);
+
  const heroEditorial=doc.createElement("style");
  heroEditorial.id="hero-editorial-espresso";
  heroEditorial.textContent=`
