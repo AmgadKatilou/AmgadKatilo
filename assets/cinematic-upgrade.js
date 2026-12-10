@@ -1,6 +1,91 @@
 /* Cinematic portfolio behavior: visitor-local clock, approximate IP city, scroll progress and reveals. */
 (function(){
  const doc=document,root=doc.documentElement;
+
+ const heroEditorial=doc.createElement("style");
+ heroEditorial.id="hero-editorial-espresso";
+ heroEditorial.textContent=`
+  /* Hero-only visual refresh. All selectors are scoped to the existing hero. */
+  .hero{
+   isolation:isolate;overflow:hidden;
+   background:
+    radial-gradient(ellipse at 78% 42%,rgba(171,119,61,.19),transparent 36%),
+    radial-gradient(ellipse at 8% 12%,rgba(104,65,43,.25),transparent 42%),
+    linear-gradient(118deg,#100c0a 0%,#21150f 54%,#120e0b 100%);
+   border:1px solid rgba(210,174,119,.12);
+   border-radius:3px;
+   padding-left:clamp(24px,4vw,54px);
+   padding-right:clamp(24px,4vw,54px);
+   margin-top:22px;
+   box-shadow:0 28px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+  }
+  .hero:before{
+   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+   background:linear-gradient(105deg,rgba(10,8,7,.1) 0%,rgba(10,8,7,.02) 48%,rgba(210,166,104,.08) 100%);
+  }
+  .hero:after{
+   left:clamp(24px,4vw,54px);right:clamp(24px,4vw,54px);
+   background:linear-gradient(90deg,#b88b56,rgba(255,255,255,.13) 66%,transparent);
+  }
+  .hero>div:first-child{z-index:2;max-width:690px}
+  .hero .eyebrow{color:#c9a574;letter-spacing:.24em}
+  .hero .eyebrow:before{background:#c9a574}
+  .hero h1{
+   color:#f4eee5;font-family:Georgia,"Times New Roman",serif;
+   font-size:clamp(50px,6.4vw,76px);font-weight:500;
+   letter-spacing:-.045em;line-height:1.02;margin:22px 0 20px;
+   text-wrap:balance;
+  }
+  .hero h1 span{color:#d3ad7b;font-weight:500}
+  .hero .lead:first-of-type{color:#d8c4a9;letter-spacing:.13em;font-size:10px}
+  .hero .lead{color:#c7bdb1;max-width:590px}
+  .hero .hero-tagline{color:#f0e8dc;font-size:clamp(16px,1.6vw,19px);line-height:1.65;max-width:590px}
+  .hero .btn{
+   min-height:46px;padding:11px 20px;border-radius:2px;
+   border-color:rgba(210,174,119,.48);color:#ead9c0;
+   background:rgba(255,255,255,.025);letter-spacing:.045em;
+  }
+  .hero .btn:hover{border-color:#e1bd8c;background:rgba(211,173,123,.1);transform:translateY(-3px)}
+  .hero .btn.primary{
+   background:linear-gradient(135deg,#d8b783,#b88a55);
+   border-color:#d8b783;color:#21160e;
+   box-shadow:0 8px 24px rgba(184,138,85,.16);
+  }
+  .hero .btn.primary:hover{background:linear-gradient(135deg,#e6c99c,#c69a65)}
+  .hero .portrait-frame{max-width:290px}
+  .hero .portrait-frame:before{
+   border-color:rgba(211,173,123,.62);inset:-15px 15px 15px -15px;
+   box-shadow:12px 12px 0 rgba(184,138,85,.055);
+  }
+  .hero .portrait-frame:after{color:#c5a77d;letter-spacing:.18em}
+  .hero .portrait{
+   border-color:rgba(232,210,180,.3);
+   filter:saturate(.88) contrast(1.06);
+   box-shadow:0 22px 55px rgba(0,0,0,.38);
+  }
+  html[dir=rtl] .hero{background:
+   radial-gradient(ellipse at 22% 42%,rgba(171,119,61,.19),transparent 36%),
+   radial-gradient(ellipse at 92% 12%,rgba(104,65,43,.25),transparent 42%),
+   linear-gradient(242deg,#100c0a 0%,#21150f 54%,#120e0b 100%)}
+  html[dir=rtl] .hero:after{background:linear-gradient(270deg,#b88b56,rgba(255,255,255,.13) 66%,transparent)}
+  html[dir=rtl] .hero .portrait-frame:before{inset:-15px -15px 15px 15px}
+  @media(max-width:760px){
+   .hero{margin-top:12px;padding:54px 23px 62px;gap:43px;border-radius:2px}
+   .hero:after{left:23px;right:23px}
+   .hero>div:first-child{max-width:none}
+   .hero h1{font-size:clamp(43px,11vw,59px);margin:17px 0}
+   .hero .hero-tagline{font-size:15px}
+   .hero .portrait-frame{max-width:230px}
+   .hero .portrait-frame:after{font-size:8px}
+  }
+  @media(max-width:380px){
+   .hero{padding-left:18px;padding-right:18px}
+   .hero .btn{padding:10px 13px}
+  }
+  @media(prefers-reduced-motion:reduce){.hero .btn{transition:none}}
+ `;
+ doc.head.appendChild(heroEditorial);
+
  const progress=doc.getElementById("cinematic-progress");
  const fill=progress&&progress.querySelector("span");
  const clock=doc.getElementById("visitorLocalTime");
